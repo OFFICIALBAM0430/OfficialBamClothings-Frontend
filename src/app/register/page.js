@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerCustomer } from "@/lib/api";
+import GoogleSignInButton from "@/components/GoogleSignInButton";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -43,7 +44,7 @@ export default function RegisterPage() {
         {error && <p className="auth-alert error">{error}</p>}
         <button className="auth-submit" disabled={busy}>{busy ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}</button>
       </form>
-      <p className="auth-switch">Already have an account? <Link href="/login">Sign in</Link></p>
+      <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => router.replace("/account")} onError={setError} />\n    <p className="auth-switch">Already have an account? <Link href="/login">Sign in</Link></p>
     </>}
     <Link href="/shop" className="auth-back">← BACK TO THE COLLECTION</Link>
   </section></main>;
