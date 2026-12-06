@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { getProducts, getProductImage, getActiveVariants, formatMoney, addCartItem } from "@/lib/api";
 
 export default function ProductDetailsPage() {
@@ -132,11 +132,15 @@ export default function ProductDetailsPage() {
                 </>
               )}
 
-              <p className="detail-note">
-                Product availability and options are shown from the live OfficialBamClothings catalogue.
-                Online ordering will be enabled when the cart and checkout flow are connected.
-              </p>
-              <Link href="/shop" className="back-to-shop"><ArrowLeft size={14} /> Continue shopping</Link>
+              <button type="button" className="add-to-cart-button" onClick={handleAddToCart} disabled={addingToCart || !selectedVariant}>
+                {addingToCart ? "ADDING..." : "ADD TO SHOPPING BAG"}
+              </button>
+              {cartMessage && <p className="cart-feedback" role="status">{cartMessage}</p>}
+              <p className="detail-note">Sign in to add this item to your shopping bag. Your selected option will be added to your account cart.</p>
+              <div className="product-action-links">
+                <Link href="/cart" className="back-to-shop">View shopping bag</Link>
+                <Link href="/shop" className="back-to-shop"><ArrowLeft size={14} /> Continue shopping</Link>
+              </div>
             </div>
           </div>
         )}
