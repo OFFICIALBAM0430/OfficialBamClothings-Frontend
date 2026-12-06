@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   getCurrentUser,
-  isCustomerSession,
   getAddresses,
   createAddress,
   updateAddress,
