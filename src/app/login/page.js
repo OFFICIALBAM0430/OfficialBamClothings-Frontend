@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { loginCustomer, resendCustomerVerification } from "@/lib/api";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
+import PasswordInput from "@/components/PasswordInput";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -53,7 +54,7 @@ export default function LoginPage() {
     <p className="auth-eyebrow">WELCOME BACK</p><h1>Sign in.</h1><p className="auth-description">Access your account and continue exploring the collection.</p>
     <form onSubmit={submit}>
       <label>Email address<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" required /></label>
-      <label>Password<input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="current-password" required /></label>
+      <PasswordInput label="Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="current-password" />
       <div className="auth-forgot-row"><Link href="/forgot-password">Forgot password?</Link></div>
       {error && <p className="auth-alert error">{error}</p>}
       <button className="auth-submit" disabled={busy}>{busy ? "SIGNING IN..." : "SIGN IN"}</button>
