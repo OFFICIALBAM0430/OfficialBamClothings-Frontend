@@ -503,4 +503,14 @@ export async function reconcileAdminRefund(refundId) {
   return unwrapData(response.data);
 }
 
+
+export async function getAdminInventoryLocations() {
+  const response = await api.get("/inventory/locations");
+  return unwrapData(response.data) || [];
+}
+export async function receiveAdminStock(payload) {
+  const response = await api.post("/inventory/receive", payload);
+  return unwrapData(response.data);
+}
+
 export default api;
