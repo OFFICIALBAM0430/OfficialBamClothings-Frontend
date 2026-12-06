@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Users, Package, Truck, AlertTriangle, RefreshCw, ArrowUpRight } from "lucide-react";
 import { getAdminDashboard } from "@/lib/api";
@@ -12,14 +12,14 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true); setError("");
     try { setData(await getAdminDashboard()); }
     catch (err) { setError(err.response?.data?.message || err.message || "Unable to load dashboard."); }
     finally { setLoading(false); }
-  }
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [load]);
 
   const cards = [
     { label: "Total customers", value: data?.users?.total, detail: `${number(data?.users?.active)} active`, icon: Users },
