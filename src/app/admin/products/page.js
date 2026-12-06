@@ -10,7 +10,7 @@ const empty={category_id:"",name:"",slug:"",short_description:"",description:"",
 export default function AdminProductsPage(){
  const [products,setProducts]=useState([]);const [categories,setCategories]=useState([]);const [form,setForm]=useState(empty);const [showForm,setShowForm]=useState(false);const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");
  const load=useCallback(async()=>{setLoading(true);setError("");try{const [p,c]=await Promise.all([getProducts(),getCategories()]);setProducts(p.products);setCategories(c);}catch(e){setError(e.response?.data?.message||e.message||"Unable to load products.");}finally{setLoading(false);}},[]);
- useEffect(()=>{load();},[load]);
+ useEffect(()=>{Promise.resolve().then(()=>load());},[load]);
  function setField(e){const {name,value,type,checked}=e.target;setForm(v=>({...v,[name]:type==="checkbox"?checked:value,...(name==="name"&&v.slug===""?{slug:value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")}: {})}));}
  async function submit(e){e.preventDefault();setSaving(true);setError("");setNotice("");try{await createAdminProduct({...form,category_id:Number(form.category_id)});setNotice("Product created. Add a variant and stock record before publishing it.");setForm(empty);setShowForm(false);await load();}catch(err){setError(err.response?.data?.message||err.message||"Could not create product.");}finally{setSaving(false);}}
  async function archive(product){if(!window.confirm(`Archive “${product.name}”?`))return;try{await archiveAdminProduct(product.id);setNotice("Product archived.");await load();}catch(e){setError(e.response?.data?.message||e.message||"Could not archive product.");}}
