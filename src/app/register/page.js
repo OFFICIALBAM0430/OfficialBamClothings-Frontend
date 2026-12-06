@@ -45,7 +45,11 @@ export default function RegisterPage() {
         {error && <p className="auth-alert error">{error}</p>}
         <button className="auth-submit" disabled={busy}>{busy ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}</button>
       </form>
-      <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => router.replace("/account")} onError={setError} />
+      <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => {
+      const requested = new URLSearchParams(window.location.search).get("next");
+      const safeNext = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : "/account";
+      router.replace(safeNext);
+    }} onError={setError} />
     <p className="auth-switch">Already have an account? <Link href={"/login" + (new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("next") ? "?next=" + encodeURIComponent(new URLSearchParams(window.location.search).get("next")) : "")}>Sign in</Link></p>
     </>}
     <Link href="/shop" className="auth-back">← BACK TO THE COLLECTION</Link>
