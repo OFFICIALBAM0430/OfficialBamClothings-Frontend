@@ -36,8 +36,11 @@ export default function LoginPage() {
     setError("");
     setBusy(true);
     try {
-      await loginCustomer(form);
-      router.replace("/account");
+      const session = await loginCustomer(form);
+      const requested = new URLSearchParams(window.location.search).get("next");
+      const safeNext = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : null;
+      const role = String(session.user?.role || "").toUpperCase();
+      router.replace(safeNext || (role === "ADMIN" || role === "SUPER_ADMIN" ? "/admin" : "/account"));
     } catch (err) {
       setError(err.response?.data?.message || err.message || "Unable to sign in. Check your details and verify your email.");
     } finally {
