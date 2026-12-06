@@ -348,4 +348,20 @@ export async function uploadAdminProductImage(productId, file, { altText = "", i
   return unwrapData(response.data);
 }
 
+
+export async function getAdminOrders(params = {}) {
+  const response = await api.get("/orders/admin", { params });
+  return { orders: unwrapData(response.data) || [], pagination: response.data.pagination || null };
+}
+
+export async function getAdminOrder(orderId) {
+  const response = await api.get(`/orders/admin/${encodeURIComponent(orderId)}`);
+  return unwrapData(response.data);
+}
+
+export async function createAdminShipment(orderId, payload) {
+  const response = await api.post(`/shipping/admin/orders/${encodeURIComponent(orderId)}/shipments`, payload);
+  return unwrapData(response.data);
+}
+
 export default api;
