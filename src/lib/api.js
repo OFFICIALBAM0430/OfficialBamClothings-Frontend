@@ -276,4 +276,45 @@ export async function verifyPayment(reference) {
   return unwrapData(response.data);
 }
 
+
+export async function getAdminDashboard() {
+  const response = await api.get("/admin/dashboard");
+  return unwrapData(response.data);
+}
+
+export async function getAdminUsers(params = {}) {
+  const response = await api.get("/admin/users", { params });
+  return { users: unwrapData(response.data) || [], pagination: response.data.pagination || null };
+}
+
+export async function updateAdminUserStatus(userId, status) {
+  const response = await api.patch(`/admin/users/${encodeURIComponent(userId)}/status`, { status });
+  return unwrapData(response.data);
+}
+
+export async function createAdminProduct(payload) {
+  const response = await api.post("/catalogue/admin/products", payload);
+  return unwrapData(response.data);
+}
+
+export async function updateAdminProduct(productId, payload) {
+  const response = await api.patch(`/catalogue/admin/products/${encodeURIComponent(productId)}`, payload);
+  return unwrapData(response.data);
+}
+
+export async function archiveAdminProduct(productId) {
+  const response = await api.delete(`/catalogue/admin/products/${encodeURIComponent(productId)}`);
+  return unwrapData(response.data);
+}
+
+export async function createAdminVariant(productId, payload) {
+  const response = await api.post(`/catalogue/admin/products/${encodeURIComponent(productId)}/variants`, payload);
+  return unwrapData(response.data);
+}
+
+export async function createAdminCategory(payload) {
+  const response = await api.post("/catalogue/admin/categories", payload);
+  return unwrapData(response.data);
+}
+
 export default api;
