@@ -628,3 +628,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .admin-security-status{display:flex;align-items:flex-start;gap:16px;padding:12px 0 22px;border-bottom:1px solid #edf0f3;color:#b49a70}.admin-security-status>div{flex:1;color:#172944}.admin-security-status h2{margin:5px 0 8px;font:400 24px Georgia,serif}.admin-security-status p:last-child{color:#768191;font-size:11px;line-height:1.7}.admin-mfa-form{max-width:650px;margin-top:25px}.admin-mfa-form h3{display:flex;align-items:center;gap:8px;color:#172944;font:400 20px Georgia,serif}.admin-mfa-form>p{color:#768191;font-size:11px;line-height:1.7}.admin-mfa-form label{display:grid;gap:8px;margin:16px 0;color:#596678;font-size:10px}.admin-mfa-form input{min-height:42px;padding:9px 12px;border:1px solid #dfe3e8}.admin-mfa-secret{display:block;overflow-wrap:anywhere;padding:12px;background:#f4f5f7;color:#1d2f49;font-size:10px;line-height:1.7;user-select:all}.admin-refund-card{padding:20px 0;border-top:1px solid #edf0f3}.admin-refund-top{display:flex;justify-content:space-between;gap:18px}.admin-refund-top h3{margin:5px 0;color:#172944;font:400 21px Georgia,serif}.admin-refund-top p:last-child{color:#778291;font-size:10px}.admin-refund-meta{display:flex;flex-wrap:wrap;gap:20px;margin:15px 0;color:#7a8492;font-size:9px}.admin-refund-meta span{display:grid;gap:5px}.admin-refund-meta strong{color:#283a55;overflow-wrap:anywhere}.admin-refund-note{display:flex;gap:12px;align-items:flex-start;margin-top:16px;color:#b49a70}.admin-refund-note p{margin:0;color:#778291;font-size:10px;line-height:1.8}
 @media(max-width:600px){.admin-security-status{flex-wrap:wrap}.admin-refund-top{align-items:flex-start;flex-direction:column}.admin-refund-meta{gap:12px}}
+
+
+/* Accessible show/hide password control */
+.auth-password-field { min-width: 0; }
+.auth-password-control { position: relative; display: block; width: 100%; }
+.auth-password-control input { padding-right: 70px; }
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: 0;
+  padding: 7px 3px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  cursor: pointer;
+}
+.auth-password-toggle:hover { color: var(--gold); }
+.auth-password-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
