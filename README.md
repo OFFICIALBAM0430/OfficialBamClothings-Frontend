@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# OfficialBamClothings Frontend
 
-## Getting Started
+Premium fashion storefront for OfficialBamClothings, built with Next.js App Router, React and Tailwind CSS v4. The visual system uses navy, white and restrained gold accents.
 
-First, run the development server:
+## Requirements
+
+- Node.js 22 or later
+- npm
+- Access to the OfficialBamClothings API
+
+## Local setup
 
 ```bash
+git clone https://github.com/OFFICIALBAM0430/OfficialBamClothings-Frontend.git
+cd OfficialBamClothings-Frontend
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Set `NEXT_PUBLIC_API_BASE_URL` to the API origin including `/api/v1`. Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` to the Google OAuth Web Client ID only after registering the local and production frontend origins in Google Cloud. Do not place Paystack secret keys, JWT secrets, Brevo credentials or other server secrets in this frontend repository.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Storefront routes
 
-## Learn More
+- `/` — home and featured collection
+- `/shop` — searchable, filterable, sortable and paginated catalogue
+- `/shop/[slug]` — product details, variants, bag and wishlist actions
+- `/cart` — authenticated shopping bag
+- `/checkout` — saved/new addresses, live shipping quotes, coupon validation and Paystack redirect
+- `/payment/callback` — server-side payment verification result
+- `/account` — customer profile, password and address book
+- `/account/orders` and `/account/orders/[orderId]` — order history and tracking details
+- `/account/wishlist` — saved products
+- `/register`, `/login`, `/verify-email`, `/forgot-password`, `/reset-password` — account access and recovery
+- `/about`, `/contact`, `/faq`, `/shipping`, `/returns`, `/privacy`, `/terms` — customer information
 
-To learn more about Next.js, take a look at the following resources:
+## Admin dashboard
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Sign in with an account whose backend role is `ADMIN` or `SUPER_ADMIN`. Admin access is enforced again by backend middleware; the client-side layout check is only a navigation guard.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/admin` — store, customer, order and paid revenue overview
+- `/admin/products` — product publishing, variants and Cloudinary image upload
+- `/admin/categories` — category management
+- `/admin/inventory` — stock visibility and adjustments
+- `/admin/orders` and `/admin/orders/[orderId]` — order review and shipment registration
+- `/admin/shipping` — delivery zones and service rates
+- `/admin/coupons` — promotional codes and redemption controls
+- `/admin/users` — customer account search and status management
 
-## Deploy on Vercel
+## Validation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub Actions runs these checks on pushes and pull requests to `main`.
+
+## Deployment configuration
+
+The frontend has not been deployed by this repository workflow. Before production deployment:
+
+1. Import this repository into the chosen hosting provider and use the Next.js preset.
+2. Set `NEXT_PUBLIC_API_BASE_URL` to the production backend API.
+3. Set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` if Google sign-in is enabled.
+4. Configure the production frontend origin in the backend `FRONTEND_URL` and CORS allowlist.
+5. Set the exact production callback URL in the backend Paystack configuration.
+6. Configure the same exact frontend origin in Google OAuth authorized JavaScript origins.
+7. Confirm HTTPS, domain ownership, privacy/returns/terms policy approval, shipping zones and rates, and a successful end-to-end payment test.
+
+Never invent a production frontend URL or commit environment secrets.
