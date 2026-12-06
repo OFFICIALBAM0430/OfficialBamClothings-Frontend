@@ -12,13 +12,18 @@ export default function AccountPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    const current = getCurrentUser();
-    if (!current) {
-      router.replace("/login");
-      return;
-    }
-    setUser(current);
-    setReady(true);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      const current = getCurrentUser();
+      if (!current) {
+        router.replace("/login");
+        return;
+      }
+      setUser(current);
+      setReady(true);
+    });
+    return () => { active = false; };
   }, [router]);
 
   async function logout() {
