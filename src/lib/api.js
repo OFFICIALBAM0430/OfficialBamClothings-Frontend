@@ -106,6 +106,31 @@ export function getCurrentUser() {
   }
 }
 
+let refreshRequest = null;
+
+async function refreshAuthSession() {
+  if (typeof window === "undefined") throw new Error("Your session has expired. Please sign in again.");
+  const refreshToken = sessionStorage.getItem("obc_refresh_token");
+  if (!refreshToken) throw new Error("Your session has expired. Please sign in again.");
+
+  if (!refreshRequest) {
+    refreshRequest = api.post("/auth/refresh", { refresh_token: refreshToken }, {
+      skipAuthRefresh: true,
+    }).then((response) => {
+      const data = unwrapData(response.data);
+      sessionStorage.setItem("obc_access_token", data.access_token);
+      sessionStorage.setItem("obc_refresh_token", data.refresh_token);
+      return data.access_token;
+    }).catch((error) => {
+      clearAuthSession();
+      throw error;
+    }).finally(() => {
+      refreshRequest = null;
+    });
+  }
+  return refreshRequest;
+}
+
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
     const token = sessionStorage.getItem("obc_access_token");
@@ -113,6 +138,37 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const original = error.config;
+    if (
+      error.response?.status !== 401 ||
+      !original ||
+      original._authRetry ||
+      original.skipAuthRefresh ||
+      original.url?.includes("/auth/login") ||
+      original.url?.includes("/auth/refresh") ||
+      original.url?.includes("/auth/register")
+    ) {
+      return Promise.reject(error);
+    }
+
+    original._authRetry = true;
+    try {
+      const accessToken = await refreshAuthSession();
+      original.headers = original.headers || {};
+      original.headers.Authorization = `Bearer ${accessToken}`;
+      return api(original);
+    } catch (refreshError) {
+      if (typeof window !== "undefined") {
+        window.location.assign("/login?reason=session-expired");
+      }
+      return Promise.reject(refreshError);
+    }
+  }
+);
 
 export async function registerCustomer(formData) {
   const response = await api.post("/auth/register", formData);
