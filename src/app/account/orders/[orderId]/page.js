@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { formatMoney, getCurrentUser, getCustomerOrder, initializePayment } from "@/lib/api";
+import { formatMoney, getCurrentUser, getCustomerOrder, initializePayment, downloadCustomerReceipt } from "@/lib/api";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -41,6 +41,8 @@ export default function CustomerOrderDetailPage() {
   const [paymentError, setPaymentError] = useState("");
   const [paymentBusy, setPaymentBusy] = useState(false);
   const [reservationActive, setReservationActive] = useState(false);
+  const [receiptBusy, setReceiptBusy] = useState(false);
+  const [receiptError, setReceiptError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -66,6 +68,21 @@ export default function CustomerOrderDetailPage() {
     });
     return () => { active = false; };
   }, [orderId, router]);
+
+  async function downloadReceipt() {
+    if (!order?.id || receiptBusy) return;
+    setReceiptBusy(true); setReceiptError("");
+    try {
+      const blob = await downloadCustomerReceipt(order.id);
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `OfficialBamClothings-Receipt-${order.order_number}.pdf`;
+      document.body.appendChild(link); link.click(); link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) { setReceiptError(err.response?.data?.message || err.message || "Unable to download receipt."); }
+    finally { setReceiptBusy(false); }
+  }
 
   async function resumePayment() {
     if (!order?.id || paymentBusy) return;
@@ -98,6 +115,7 @@ export default function CustomerOrderDetailPage() {
             <p className="eyebrow">ORDER CONFIRMATION</p>
             <h1>{order.order_number}</h1>
             <p className="account-intro">Placed {new Date(order.createdAt || order.created_at).toLocaleString("en-NG")}</p>
+            {order.payment_status === "PAID" && <div className="order-payment-resume"><div><strong>Your payment is confirmed</strong><p>Your official payment receipt is ready.</p></div><button type="button" onClick={downloadReceipt} disabled={receiptBusy}>{receiptBusy ? "PREPARING RECEIPT…" : "DOWNLOAD PDF RECEIPT"}</button>{receiptError && <p className="checkout-error" role="alert">{receiptError}</p>}</div>}
             <div className="order-detail-statuses">
               <div><span>ORDER STATUS</span><strong>{readable(order.order_status)}</strong></div>
               <div><span>PAYMENT STATUS</span><strong>{readable(order.payment_status)}</strong></div>
