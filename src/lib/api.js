@@ -336,4 +336,16 @@ export async function adjustAdminInventory(inventoryId, quantityChange, notes) {
   return unwrapData(response.data);
 }
 
+
+export async function uploadAdminProductImage(productId, file, { altText = "", isPrimary = false } = {}) {
+  const formData = new FormData();
+  formData.append("image", file);
+  formData.append("alt_text", altText);
+  formData.append("is_primary", String(isPrimary));
+  const response = await api.post(`/catalogue/admin/products/${encodeURIComponent(productId)}/images/upload`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return unwrapData(response.data);
+}
+
 export default api;
