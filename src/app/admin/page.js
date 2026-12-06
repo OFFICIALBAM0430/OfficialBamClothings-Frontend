@@ -19,7 +19,7 @@ export default function AdminDashboardPage() {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { Promise.resolve().then(() => load()); }, [load]);
 
   const cards = [
     { label: "Total customers", value: data?.users?.total, detail: `${number(data?.users?.active)} active`, icon: Users },
