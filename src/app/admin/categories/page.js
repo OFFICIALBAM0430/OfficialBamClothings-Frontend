@@ -1,12 +1,12 @@
 "use client";
 
-import {useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {getCategories,createAdminCategory} from "@/lib/api";
 
 export default function AdminCategoriesPage(){
  const [categories,setCategories]=useState([]);const [form,setForm]=useState({name:"",slug:"",description:"",display_order:0});const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");
- async function load(){setLoading(true);try{setCategories(await getCategories());}catch(e){setError(e.response?.data?.message||e.message||"Unable to load categories.");}finally{setLoading(false);}}
- useEffect(()=>{load();},[]);
+ const load=useCallback(async()=>{setLoading(true);try{setCategories(await getCategories());}catch(e){setError(e.response?.data?.message||e.message||"Unable to load categories.");}finally{setLoading(false);}},[]);
+ useEffect(()=>{load();},[load]);
  function change(e){const {name,value}=e.target;setForm(v=>({...v,[name]:value,...(name==="name"&&v.slug===""?{slug:value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"")}: {})}));}
  async function submit(e){e.preventDefault();setSaving(true);setError("");setNotice("");try{await createAdminCategory({...form,display_order:Number(form.display_order),is_active:true});setNotice("Category created.");setForm({name:"",slug:"",description:"",display_order:0});await load();}catch(err){setError(err.response?.data?.message||err.message||"Could not create category.");}finally{setSaving(false);}}
  return <div><div className="admin-page-heading"><div><p className="admin-eyebrow">STORE STRUCTURE</p><h1>Categories</h1><p>Organise the Men, Women and Accessories collections.</p></div></div>{error&&<div className="admin-alert error">{error}</div>}{notice&&<div className="admin-alert success">{notice}</div>}
