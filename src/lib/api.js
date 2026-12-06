@@ -451,4 +451,26 @@ export async function removeWishlistProduct(productId) {
   return unwrapData(response.data);
 }
 
+
+export async function getAdminSuppliers() {
+  const response = await api.get("/suppliers");
+  return unwrapData(response.data) || [];
+}
+export async function createAdminSupplier(payload) {
+  const response = await api.post("/suppliers", payload);
+  return unwrapData(response.data);
+}
+export async function updateAdminSupplierStatus(supplierId, status) {
+  const response = await api.patch(`/suppliers/${encodeURIComponent(supplierId)}/status`, { status });
+  return unwrapData(response.data);
+}
+export async function linkAdminSupplierProduct(supplierId, payload) {
+  const response = await api.post(`/suppliers/${encodeURIComponent(supplierId)}/products`, payload);
+  return unwrapData(response.data);
+}
+export async function createAdminInventoryLocation(payload) {
+  const response = await api.post("/suppliers/locations", payload);
+  return unwrapData(response.data);
+}
+
 export default api;
