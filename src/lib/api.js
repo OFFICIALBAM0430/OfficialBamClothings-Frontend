@@ -317,4 +317,18 @@ export async function createAdminCategory(payload) {
   return unwrapData(response.data);
 }
 
+
+export async function getAdminInventory() {
+  const response = await api.get("/inventory");
+  return unwrapData(response.data) || [];
+}
+
+export async function adjustAdminInventory(inventoryId, quantityChange, notes) {
+  const response = await api.patch(`/inventory/${encodeURIComponent(inventoryId)}/adjust`, {
+    quantity_change: quantityChange,
+    notes,
+  });
+  return unwrapData(response.data);
+}
+
 export default api;
