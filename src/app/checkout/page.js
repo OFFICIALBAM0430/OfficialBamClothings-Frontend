@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createAddress, createOrder, getAddresses, getShippingQuotes, initializePayment, formatMoney } from "@/lib/api";
@@ -31,6 +31,7 @@ export default function CheckoutPage() {
   const [gettingQuotes, setGettingQuotes] = useState(false);
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState("");
+  const idempotencyKeyRef = useRef("");
 
   const loadAddresses = useCallback(async () => {
     try {
@@ -111,10 +112,13 @@ export default function CheckoutPage() {
     setPaying(true);
     setError("");
     try {
-      const idempotencyKey = window.crypto?.randomUUID?.() || `obc-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      const orderData = await createOrder(selectedQuoteId, null, idempotencyKey);
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current = window.crypto?.randomUUID?.() || `obc-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      }
+      const orderData = await createOrder(selectedQuoteId, null, idempotencyKeyRef.current);
       const order = orderData.order || orderData;
       const payment = await initializePayment(order.id);
+      idempotencyKeyRef.current = "";
       if (!payment.authorization_url) throw new Error("The payment provider did not return a checkout link.");
       window.location.assign(payment.authorization_url);
     } catch (err) {
