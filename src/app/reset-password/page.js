@@ -1,0 +1,13 @@
+"use client";
+
+import Link from "next/link";
+import {Suspense,useState} from "react";
+import {useSearchParams,useRouter} from "next/navigation";
+import {resetCustomerPassword} from "@/lib/api";
+
+function ResetPasswordForm(){
+ const params=useSearchParams();const router=useRouter();const token=params.get("token")||"";const [password,setPassword]=useState("");const [confirm,setConfirm]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [done,setDone]=useState(false);
+ async function submit(e){e.preventDefault();setError("");if(password!==confirm){setError("Your passwords do not match.");return;}if(password.length<10){setError("Use at least 10 characters.");return;}setBusy(true);try{await resetCustomerPassword(token,password);setDone(true);}catch(err){setError(err.response?.data?.message||"This reset link may have expired. Request a new one.");}finally{setBusy(false);}}
+ return <section className="auth-card"><Link href="/" className="auth-logo">OFFICIALBAM <span>CLOTHINGS</span><small>EST. 2026</small></Link><p className="auth-eyebrow">ACCOUNT SECURITY</p><h1>Choose a new password.</h1>{done?<><p className="auth-description">Your password has been changed and all previous sessions have been signed out.</p><Link className="auth-submit auth-submit-link" href="/login">SIGN IN WITH NEW PASSWORD</Link></>:!token?<><p className="auth-alert error">This password reset link is missing or invalid.</p><Link href="/forgot-password">REQUEST A NEW LINK</Link></>:<form onSubmit={submit}><label>New password<input type="password" minLength={10} maxLength={128} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><label>Confirm new password<input type="password" minLength={10} maxLength={128} autoComplete="new-password" value={confirm} onChange={e=>setConfirm(e.target.value)} required/></label>{error&&<p className="auth-alert error">{error}</p>}<button className="auth-submit" disabled={busy}>{busy?"UPDATING…":"RESET PASSWORD"}</button></form>}</section>;
+}
+export default function ResetPasswordPage(){return <main className="auth-page"><Suspense fallback={<section className="auth-card">Loading secure reset form…</section>}><ResetPasswordForm/></Suspense></main>;}
