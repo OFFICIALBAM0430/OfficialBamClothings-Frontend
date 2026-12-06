@@ -184,7 +184,7 @@ export default function AccountPage() {
           {notice && <p className="account-notice" role="status">{notice}</p>}
           {addressError && <p className="checkout-error cart-error" role="alert">{addressError}<button type="button" onClick={loadAddresses}>Try again</button></p>}
           {loadingAddresses && <p className="account-muted">Loading your saved addresses...</p>}
-          {!loadingAddresses && !addressError && addresses.length === 0 && <div className="account-empty-address"><p>You haven't saved a delivery address yet.</p><button type="button" onClick={startNewAddress}>ADD YOUR FIRST ADDRESS</button></div>}
+          {!loadingAddresses && !addressError && addresses.length === 0 && <div className="account-empty-address"><p>You have not saved a delivery address yet.</p><button type="button" onClick={startNewAddress}>ADD YOUR FIRST ADDRESS</button></div>}
           <div className="account-address-grid">
             {addresses.map((address) => (
               <article className="account-address-card" key={address.id}>
