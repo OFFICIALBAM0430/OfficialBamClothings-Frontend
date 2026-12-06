@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { getCart, updateCartItem, removeCartItem, getGuestCart, updateGuestCartItem, removeGuestCartItem, mergeGuestCart, formatMoney } from "@/lib/api";
 
 export default function CartPage() {
-  const router = useRouter();
   const [cart, setCart] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busyItem, setBusyItem] = useState("");
@@ -27,20 +25,11 @@ export default function CartPage() {
     } finally {
       setLoading(false);
     }
-  }, [router]);
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
-      if (!sessionStorage.getItem("obc_access_token")) {
-        router.replace("/login");
-        return;
-      }
-      loadCart();
-    });
-    return () => { active = false; };
-  }, [loadCart, router]);
+    loadCart();
+  }, [loadCart]);
 
   async function changeQuantity(item, quantity) {
     if (quantity < 1 || quantity > 50) return;
