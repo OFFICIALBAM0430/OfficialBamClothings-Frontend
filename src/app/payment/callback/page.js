@@ -14,8 +14,11 @@ function PaymentResult() {
   useEffect(() => {
     let active = true;
     if (!reference) {
-      setStatus("ERROR");
-      setMessage("No payment reference was found. Check your orders or contact support.");
+      Promise.resolve().then(() => {
+        if (!active) return;
+        setStatus("ERROR");
+        setMessage("No payment reference was found. Check your orders or contact support.");
+      });
       return () => { active = false; };
     }
     verifyPayment(reference).then((result) => {
