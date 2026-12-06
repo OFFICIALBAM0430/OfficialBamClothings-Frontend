@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerCustomer } from "@/lib/api";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
+import PasswordInput from "@/components/PasswordInput";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -41,7 +42,7 @@ export default function RegisterPage() {
         <div className="auth-two-columns"><label>First name<input name="first_name" value={form.first_name} onChange={update} autoComplete="given-name" required /></label><label>Last name<input name="last_name" value={form.last_name} onChange={update} autoComplete="family-name" required /></label></div>
         <label>Email address<input type="email" name="email" value={form.email} onChange={update} autoComplete="email" required /></label>
         <label>Phone number <span className="auth-hint">Optional</span><input type="tel" name="phone" value={form.phone} onChange={update} autoComplete="tel" /></label>
-        <label>Password<input type="password" name="password" value={form.password} onChange={update} minLength={10} maxLength={128} autoComplete="new-password" required /><span className="auth-hint">Use at least 10 characters.</span></label>
+        <PasswordInput label="Password" name="password" value={form.password} onChange={update} minLength={10} maxLength={128} autoComplete="new-password" hint="Use at least 10 characters." />
         {error && <p className="auth-alert error">{error}</p>}
         <button className="auth-submit" disabled={busy}>{busy ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}</button>
       </form>
