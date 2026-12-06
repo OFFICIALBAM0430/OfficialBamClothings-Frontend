@@ -5,6 +5,10 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { verifyCustomerEmail } from "@/lib/api";
 
+// React Strict Mode can replay effects in development. Share the same one-time
+// verification request so the backend token is not consumed twice.
+const verificationRequests = new Map();
+
 function VerifyEmailContent() {
   const params = useSearchParams();
   const token = params.get("token");
@@ -21,7 +25,12 @@ function VerifyEmailContent() {
       });
       return () => { active = false; };
     }
-    verifyCustomerEmail(token).then(() => {
+    let verificationRequest = verificationRequests.get(token);
+    if (!verificationRequest) {
+      verificationRequest = verifyCustomerEmail(token);
+      verificationRequests.set(token, verificationRequest);
+    }
+    verificationRequest.then(() => {
       if (active) {
         setStatus("success");
         setMessage("Your email address has been verified. You can now sign in to your account.");
