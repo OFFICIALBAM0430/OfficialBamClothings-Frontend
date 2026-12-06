@@ -25,7 +25,9 @@ export default function AdminDashboardPage() {
     { label: "Total customers", value: data?.users?.total, detail: `${number(data?.users?.active)} active`, icon: Users },
     { label: "Products", value: data?.products?.total, detail: "Across the catalogue", icon: Package },
     { label: "Active suppliers", value: data?.suppliers?.active, detail: "Supplier accounts", icon: Truck },
-    { label: "Low stock records", value: data?.inventory?.lowStockRecords, detail: `${number(data?.inventory?.records)} inventory records`, icon: AlertTriangle },\n    { label: "Total orders", value: data?.orders?.total, detail: `${number(data?.orders?.pendingPayment)} awaiting payment`, icon: ShoppingBag },\n    { label: "Pending payment", value: data?.orders?.pendingPayment, detail: "Orders awaiting payment", icon: AlertTriangle },
+    { label: "Low stock records", value: data?.inventory?.lowStockRecords, detail: `${number(data?.inventory?.records)} inventory records`, icon: AlertTriangle },
+    { label: "Total orders", value: data?.orders?.total, detail: `${number(data?.orders?.pendingPayment)} awaiting payment`, icon: ShoppingBag },
+    { label: "Pending payment", value: data?.orders?.pendingPayment, detail: "Orders awaiting payment", icon: AlertTriangle },
   ];
 
   return <div className="admin-dashboard">
