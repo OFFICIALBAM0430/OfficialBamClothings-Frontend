@@ -139,4 +139,24 @@ export async function logoutCustomer() {
   }
 }
 
+export async function getCart() {
+  const response = await api.get("/cart");
+  return unwrapData(response.data);
+}
+
+export async function addCartItem(variantId, quantity = 1) {
+  const response = await api.post("/cart/items", { variant_id: variantId, quantity });
+  return unwrapData(response.data);
+}
+
+export async function updateCartItem(itemId, quantity) {
+  const response = await api.patch(`/cart/items/${itemId}`, { quantity });
+  return unwrapData(response.data);
+}
+
+export async function removeCartItem(itemId) {
+  const response = await api.delete(`/cart/items/${itemId}`);
+  return unwrapData(response.data);
+}
+
 export default api;
