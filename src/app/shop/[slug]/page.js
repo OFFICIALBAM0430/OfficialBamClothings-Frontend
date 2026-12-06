@@ -82,7 +82,7 @@ export default function ProductDetailsPage() {
       <header className="shop-topbar">
         <Link href="/" className="shop-brand">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></Link>
         <nav className="shop-nav" aria-label="Product navigation"><Link href="/">HOME</Link><Link href="/shop" className="active">SHOP</Link></nav>
-        <Link href="/cart" className="shop-home-link">SHOPPING BAG</Link>
+        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/cart">SHOPPING BAG</Link></div>
       </header>
 
       <section className="product-detail">
