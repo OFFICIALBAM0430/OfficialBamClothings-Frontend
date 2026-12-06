@@ -2,17 +2,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, RefreshCw } from "lucide-react";
-import { getProducts, getProductImage, getActiveVariants, formatMoney } from "@/lib/api";
+import { getProducts, getProductImage, getActiveVariants, formatMoney, addCartItem } from "@/lib/api";
 
 export default function ProductDetailsPage() {
   const params = useParams();
   const slug = params.slug;
+  const router = useRouter();
   const [product, setProduct] = useState(null);
   const [selectedVariantId, setSelectedVariantId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [addingToCart, setAddingToCart] = useState(false);
+  const [cartMessage, setCartMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -53,12 +56,33 @@ export default function ProductDetailsPage() {
   const selectedVariant = variants.find((variant) => String(variant.id) === String(selectedVariantId)) || variants[0];
   const image = getProductImage(product);
 
+  async function handleAddToCart() {
+    if (!selectedVariant?.id) {
+      setCartMessage("Please choose an available option first.");
+      return;
+    }
+    if (typeof window === "undefined" || !sessionStorage.getItem("obc_access_token")) {
+      router.push("/login");
+      return;
+    }
+    setAddingToCart(true);
+    setCartMessage("");
+    try {
+      await addCartItem(selectedVariant.id, 1);
+      setCartMessage("Added to your shopping bag.");
+    } catch (err) {
+      setCartMessage(err.response?.data?.message || err.message || "Unable to add this item.");
+    } finally {
+      setAddingToCart(false);
+    }
+  }
+
   return (
     <main className="shop-page">
       <header className="shop-topbar">
         <Link href="/" className="shop-brand">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></Link>
         <nav className="shop-nav" aria-label="Product navigation"><Link href="/">HOME</Link><Link href="/shop" className="active">SHOP</Link></nav>
-        <Link href="/shop" className="shop-home-link">BACK TO SHOP</Link>
+        <Link href="/cart" className="shop-home-link">SHOPPING BAG</Link>
       </header>
 
       <section className="product-detail">
