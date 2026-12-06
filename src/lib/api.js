@@ -277,7 +277,12 @@ export async function verifyPayment(reference) {
 }
 
 
-export async function getAdminProducts(params = {}) {\n  const response = await api.get("/catalogue/admin/products", { params });\n  return { products: unwrapData(response.data) || [], pagination: response.data.pagination || null };\n}\n\nexport async function getAdminDashboard() {
+export async function getAdminProducts(params = {}) {
+  const response = await api.get("/catalogue/admin/products", { params });
+  return { products: unwrapData(response.data) || [], pagination: response.data.pagination || null };
+}
+
+export async function getAdminDashboard() {
   const response = await api.get("/admin/dashboard");
   return unwrapData(response.data);
 }
