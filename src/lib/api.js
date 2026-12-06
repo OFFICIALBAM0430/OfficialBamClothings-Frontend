@@ -32,6 +32,11 @@ export async function getProducts(params = {}) {
   };
 }
 
+export async function getProductBySlug(slug) {
+  const response = await api.get(`/catalogue/products/${encodeURIComponent(slug)}`);
+  return unwrapData(response.data);
+}
+
 export async function getCategories() {
   const response = await api.get("/catalogue/categories");
   const data = unwrapData(response.data);
