@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   getCurrentUser,
+  isCustomerSession,
   getAddresses,
   createAddress,
   updateAddress,
@@ -79,8 +80,12 @@ export default function AccountPage() {
     Promise.resolve().then(() => {
       if (!active) return;
       const current = getCurrentUser();
-      if (!current) {
+      if (!current || !sessionStorage.getItem("obc_access_token")) {
         router.replace("/login");
+        return;
+      }
+      if (String(current.role || "").toUpperCase() !== "CUSTOMER") {
+        router.replace("/admin");
         return;
       }
       setUser(current);
