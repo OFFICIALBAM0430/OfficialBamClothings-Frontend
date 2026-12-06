@@ -467,3 +467,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
  .account-add-button { width: 100%; }
  .account-address-form { padding: 18px; }
 }
+
+
+/* Consistent customer navigation */
+.shop-header-links { display: flex; align-items: center; gap: 20px; }
+.shop-header-links a { color: var(--navy); font-size: 9px; letter-spacing: 1px; }
+.shop-header-links a:hover { color: var(--gold); }
+@media (max-width: 520px) {
+ .shop-header-links { gap: 12px; }
+ .shop-header-links a { font-size: 8px; letter-spacing: .5px; }
+}
