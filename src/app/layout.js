@@ -1,7 +1,6 @@
 import "./globals.css";
 
 export const metadata = {
-  metadataBase: new URL("https://officialbamclothings.com"),
   title: {
     default: "OfficialBamClothings | The Art of Everyday Luxury",
     template: "%s | OfficialBamClothings",
