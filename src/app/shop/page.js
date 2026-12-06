@@ -36,7 +36,16 @@ function ShopContent() {
     setLoading(true);
     setError("");
     try {
-      const data = await fetchShopData({ page, limit: 12 });
+      const normalized = activeCategory.toUpperCase();
+      const params = {
+        page, limit: 12,
+        ...(activeCategory !== "all" && ["MEN","WOMEN","ACCESSORIES"].includes(normalized)
+          ? { collection_type: normalized }
+          : activeCategory !== "all" ? { category: activeCategory } : {}),
+        ...(search.trim() ? { search: search.trim() } : {}),
+        sort: ({ newest: "NEWEST", name: "NAME_ASC", "price-low": "PRICE_ASC", "price-high": "PRICE_DESC" })[sort] || "NEWEST"
+      };
+      const data = await fetchShopData(params);
       setProducts((current) => append ? [...current, ...data.products] : data.products);
       setCategories(data.categories);
       setPagination(data.pagination);
@@ -45,10 +54,11 @@ function ShopContent() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [activeCategory, search, sort]);
 
   useEffect(() => {
-    Promise.resolve().then(() => loadShop(1, false));
+    const timer = window.setTimeout(() => loadShop(1, false), 300);
+    return () => window.clearTimeout(timer);
   }, [loadShop]);
 
   const categoryOptions = useMemo(() => {
@@ -68,48 +78,7 @@ function ShopContent() {
     return Array.from(combined.values());
   }, [categories, products]);
 
-  const filteredProducts = useMemo(() => {
-    let result = products.filter((product) => {
-      if (activeCategory === "all") return true;
-
-      const categorySlug = product.category?.slug?.toLowerCase();
-      const collection = product.collection_type?.toLowerCase();
-
-      return categorySlug === activeCategory || collection === activeCategory;
-    });
-
-    const query = search.trim().toLowerCase();
-    if (query) {
-      result = result.filter((product) =>
-        [
-          product.name,
-          product.brand,
-          product.short_description,
-          product.description,
-          product.category?.name,
-          product.collection_type,
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase()
-          .includes(query)
-      );
-    }
-
-    result = [...result];
-
-    if (sort === "price-low" || sort === "price-high") {
-      result.sort((a, b) => {
-        const aPrice = Number(getStartingVariant(a)?.price_minor ?? 0);
-        const bPrice = Number(getStartingVariant(b)?.price_minor ?? 0);
-        return sort === "price-low" ? aPrice - bPrice : bPrice - aPrice;
-      });
-    } else if (sort === "name") {
-      result.sort((a, b) => a.name.localeCompare(b.name));
-    }
-
-    return result;
-  }, [products, activeCategory, search, sort]);
+  const filteredProducts = products;
 
   return (
     <main className="shop-page">
@@ -119,7 +88,7 @@ function ShopContent() {
           <Link href="/">HOME</Link>
           <Link href="/shop" className="active">SHOP</Link>
         </nav>
-        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/cart">SHOPPING BAG</Link></div>
+        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/account/wishlist">WISHLIST</Link><Link href="/cart">SHOPPING BAG</Link></div>
       </header>
 
       <section className="shop-hero">
@@ -178,7 +147,7 @@ function ShopContent() {
               <div className="product-message">
                 <h3>We couldn&apos;t load the collection.</h3>
                 <p>{error}</p>
-                <button className="retry-button" onClick={loadShop}><RefreshCw size={15} /> Try again</button>
+                <button className="retry-button" onClick={() => loadShop(1, false)}><RefreshCw size={15} /> Try again</button>
               </div>
             )}
 
