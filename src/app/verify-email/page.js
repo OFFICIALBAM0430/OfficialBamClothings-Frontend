@@ -14,8 +14,11 @@ function VerifyEmailContent() {
   useEffect(() => {
     let active = true;
     if (!token) {
-      setStatus("error");
-      setMessage("This verification link is incomplete. Request a new verification email or contact support.");
+      Promise.resolve().then(() => {
+        if (!active) return;
+        setStatus("error");
+        setMessage("This verification link is incomplete. Request a new verification email or contact support.");
+      });
       return () => { active = false; };
     }
     verifyCustomerEmail(token).then(() => {
