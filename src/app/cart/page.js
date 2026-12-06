@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getCart, updateCartItem, removeCartItem, formatMoney } from "@/lib/api";
+import { getCart, updateCartItem, removeCartItem, getGuestCart, updateGuestCartItem, removeGuestCartItem, mergeGuestCart, formatMoney } from "@/lib/api";
 
 export default function CartPage() {
   const router = useRouter();
@@ -15,13 +15,14 @@ export default function CartPage() {
   const loadCart = useCallback(async () => {
     setError("");
     try {
-      const data = await getCart();
-      setCart(data);
-    } catch (err) {
-      if (err.response?.status === 401) {
-        router.replace("/login");
-        return;
+      if (sessionStorage.getItem("obc_access_token")) {
+        await mergeGuestCart();
+        const data = await getCart();
+        setCart(data);
+      } else {
+        setCart(getGuestCart());
       }
+    } catch (err) {
       setError(err.response?.data?.message || err.message || "Unable to load your shopping bag.");
     } finally {
       setLoading(false);
@@ -45,7 +46,9 @@ export default function CartPage() {
     if (quantity < 1 || quantity > 50) return;
     setBusyItem(String(item.id));
     try {
-      const updated = await updateCartItem(item.id, quantity);
+      const updated = sessionStorage.getItem("obc_access_token")
+        ? await updateCartItem(item.id, quantity)
+        : updateGuestCartItem(item.id, quantity);
       setCart(updated);
     } catch (err) {
       setError(err.response?.data?.message || err.message || "Unable to update quantity.");
@@ -57,7 +60,9 @@ export default function CartPage() {
   async function removeItem(item) {
     setBusyItem(String(item.id));
     try {
-      const updated = await removeCartItem(item.id);
+      const updated = sessionStorage.getItem("obc_access_token")
+        ? await removeCartItem(item.id)
+        : removeGuestCartItem(item.id);
       setCart(updated);
     } catch (err) {
       setError(err.response?.data?.message || err.message || "Unable to remove this item.");
@@ -114,7 +119,8 @@ export default function CartPage() {
               <h2>Order Summary</h2>
               <div><span>Items ({cart.item_count})</span><strong>{formatMoney(cart.subtotal_minor, cart.currency_code || "NGN")}</strong></div>
               <p>Shipping and delivery options are calculated during checkout.</p>
-              <Link href="/checkout" className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
+              <Link href={typeof window !== "undefined" && sessionStorage.getItem("obc_access_token") ? "/checkout" : "/login?next=/checkout"} className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
+              {!((typeof window !== "undefined") && sessionStorage.getItem("obc_access_token")) && <p className="cart-summary-link">Sign in or create an account to complete your purchase. Your shopping bag will be kept.</p>}
               <Link href="/shop" className="cart-summary-link">Continue shopping</Link>
             </aside>
           </div>
