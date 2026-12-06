@@ -1,69 +1,188 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Menu,
+  X,
+  Search,
+  ShoppingBag,
+  Instagram,
+  Facebook,
+} from "lucide-react";
+
+const collections = [
+  {
+    name: "MEN",
+    subtitle: "Refined essentials for him",
+    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1000&q=85",
+    href: "/shop?category=men",
+  },
+  {
+    name: "WOMEN",
+    subtitle: "Elegance in every detail",
+    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85",
+    href: "/shop?category=women",
+  },
+  {
+    name: "ACCESSORIES",
+    subtitle: "The finishing touch",
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
+    href: "/shop?category=accessories",
+  },
+];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <div className="announcement">
+        A considered wardrobe. A signature style. Worldwide delivery.
+      </div>
+
+      <header className="site-header">
+        <button
+          className="mobile-menu-button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+
+        <Link href="/" className="brand-logo" aria-label="OfficialBamClothings home">
+          OFFICIAL<span>BAM</span>
+          <small>CLOTHINGS</small>
+        </Link>
+
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <Link href="/shop">SHOP ALL</Link>
+          <Link href="/shop?category=men">MEN</Link>
+          <Link href="/shop?category=women">WOMEN</Link>
+          <Link href="/shop?category=accessories">ACCESSORIES</Link>
+          <a href="#our-story">OUR STORY</a>
+        </nav>
+
+        <div className="header-actions">
+          <Link href="/shop" aria-label="Search and shop products"><Search size={19} /></Link>
+          <Link href="/shop" aria-label="Shopping bag and shop products"><ShoppingBag size={19} /></Link>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop all</Link>
+          <Link href="/shop?category=men" onClick={() => setMenuOpen(false)}>Men</Link>
+          <Link href="/shop?category=women" onClick={() => setMenuOpen(false)}>Women</Link>
+          <Link href="/shop?category=accessories" onClick={() => setMenuOpen(false)}>Accessories</Link>
+          <a href="#our-story" onClick={() => setMenuOpen(false)}>Our story</a>
+        </nav>
+      )}
+
+      <section className="hero">
+        <div className="hero-overlay" />
+        <div className="hero-content">
+          <p className="eyebrow">THE ART OF EVERYDAY LUXURY</p>
+          <h1>STYLE THAT<br />SPEAKS <em>FOR YOU.</em></h1>
+          <p className="hero-description">
+            Discover thoughtfully selected fashion that brings confidence,
+            character and timeless style into every moment.
           </p>
+          <Link href="/shop" className="primary-button">
+            EXPLORE THE COLLECTION <ArrowRight size={17} />
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-caption">
+          <span>OFFICIALBAMCLOTHINGS</span>
+          <span>PERSONAL STYLE. TIMELESS EXPRESSION.</span>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="intro-section" id="our-story">
+        <p className="eyebrow">A DIFFERENT KIND OF STANDARD</p>
+        <h2>More than fashion.<br /><em>A statement of identity.</em></h2>
+        <p>
+          Great style is personal. OfficialBamClothings brings together
+          contemporary design and timeless expression for those who choose
+          to stand out without saying a word.
+        </p>
+      </section>
+
+      <section className="collections-section" id="collections">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">FIND YOUR EXPRESSION</p>
+            <h2>Explore the collections</h2>
+          </div>
+          <Link href="/shop" className="text-link">DISCOVER ALL <ArrowRight size={16} /></Link>
+        </div>
+
+        <div className="collection-grid">
+          {collections.map((collection) => (
+            <Link href={collection.href} className="collection-card" key={collection.name}>
+              <div
+                className="collection-image"
+                style={{ backgroundImage: "url(" + collection.image + ")" }}
+              />
+              <div className="collection-shade" />
+              <div className="collection-info">
+                <div>
+                  <h3>{collection.name}</h3>
+                  <p>{collection.subtitle}</p>
+                </div>
+                <span className="circle-arrow"><ArrowRight size={19} /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="brand-section">
+        <div className="brand-section-content">
+          <p className="eyebrow">THE OFFICIALBAM STANDARD</p>
+          <h2>Confidence is<br />always in style.</h2>
+          <p>
+            Discover a wardrobe built around individuality, quality and
+            effortless expression.
+          </p>
+          <Link href="/shop" className="light-button">FIND YOUR STYLE <ArrowRight size={17} /></Link>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <Link href="/" className="brand-logo footer-logo">
+              OFFICIAL<span>BAM</span><small>CLOTHINGS</small>
+            </Link>
+            <p>Personal style. Timeless expression.</p>
+          </div>
+          <div className="footer-column">
+            <h4>EXPLORE</h4>
+            <Link href="/shop">Shop all</Link>
+            <Link href="/shop?category=men">Men</Link>
+            <Link href="/shop?category=women">Women</Link>
+            <Link href="/shop?category=accessories">Accessories</Link>
+          </div>
+          <div className="footer-column">
+            <h4>INFORMATION</h4>
+            <a href="#our-story">Our story</a>
+            <a href="mailto:hello@officialbamclothings.com">Contact</a>
+            <Link href="/shop">Shipping information</Link>
+          </div>
+          <div className="footer-column">
+            <h4>FOLLOW US</h4>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram</a>
+            <a href="https://www.facebook.com/officialbam0430" target="_blank" rel="noreferrer"><Facebook size={16} /> Facebook</a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} OfficialBamClothings. All rights reserved.</span>
+          <span>CRAFTED FOR INDIVIDUALITY.</span>
+        </div>
+      </footer>
+    </main>
   );
 }
