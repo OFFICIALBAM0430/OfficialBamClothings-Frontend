@@ -46,7 +46,7 @@ export default function CheckoutPage() {
       setAddresses(data);
       if (data.length) setSelectedAddressId(String(data[0].id));
     } catch (err) {
-      if (err.response?.status === 401) router.replace("/login");
+      if (err.response?.status === 401) router.replace("/login?next=/checkout");
       else setError(err.response?.data?.message || err.message || "Unable to load saved addresses.");
     } finally {
       setLoading(false);
