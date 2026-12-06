@@ -23,6 +23,8 @@ export default function CheckoutPage() {
   const router = useRouter();
   const [addresses, setAddresses] = useState([]);
   const [selectedAddressId, setSelectedAddressId] = useState("");
+  const [useDifferentBilling,setUseDifferentBilling]=useState(false);
+  const [billingAddressId,setBillingAddressId]=useState("");
   const [form, setForm] = useState(emptyAddress);
   const [quotes, setQuotes] = useState([]);
   const [selectedQuoteId, setSelectedQuoteId] = useState("");
@@ -135,7 +137,7 @@ export default function CheckoutPage() {
       if (!idempotencyKeyRef.current) {
         idempotencyKeyRef.current = window.crypto?.randomUUID?.() || `obc-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       }
-      const orderData = await createOrder(selectedQuoteId, null, idempotencyKeyRef.current, coupon?.code || null);
+      const orderData = await createOrder(selectedQuoteId, useDifferentBilling ? Number(billingAddressId) : null, idempotencyKeyRef.current, coupon?.code || null);
       const order = orderData.order || orderData;
       const payment = await initializePayment(order.id);
       idempotencyKeyRef.current = "";
@@ -193,6 +195,11 @@ export default function CheckoutPage() {
                   <button className="checkout-secondary-button" disabled={savingAddress}>{savingAddress ? "SAVING..." : "SAVE DELIVERY ADDRESS"}</button>
                 </form>
                 {addresses.length > 0 && <button type="button" className="checkout-secondary-button" onClick={requestQuotes} disabled={gettingQuotes}>{gettingQuotes ? "CALCULATING..." : "CALCULATE SHIPPING FOR SELECTED ADDRESS"}</button>}
+              </section>
+              <section className="checkout-panel checkout-billing-panel">
+                <h2>Billing details</h2>
+                <label className="checkout-billing-toggle"><input type="checkbox" checked={useDifferentBilling} onChange={e=>{setUseDifferentBilling(e.target.checked);if(!e.target.checked)setBillingAddressId("");else{const saved=addresses.find(a=>["BILLING","BOTH"].includes(a.address_type));setBillingAddressId(saved?String(saved.id):"");}}}/> Use a different billing address</label>
+                {useDifferentBilling&&<>{addresses.filter(a=>["BILLING","BOTH"].includes(a.address_type)).length>0?<label className="checkout-billing-select">Saved billing address<select value={billingAddressId} onChange={e=>setBillingAddressId(e.target.value)} required><option value="">Select billing address</option>{addresses.filter(a=>["BILLING","BOTH"].includes(a.address_type)).map(a=><option key={a.id} value={a.id}>{a.recipient_name} — {a.address_line_1}, {a.city}</option>)}</select></label>:<p className="account-muted">No billing address saved yet. <Link href="/account">Add a billing address in My Account</Link>.</p>}</>}
               </section>
               {quotes.length > 0 && (
                 <section className="checkout-panel">
