@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { formatMoney, getCurrentUser, getCustomerOrder } from "@/lib/api";
+import { formatMoney, getCurrentUser, getCustomerOrder, initializePayment } from "@/lib/api";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -38,6 +38,8 @@ export default function CustomerOrderDetailPage() {
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [paymentError, setPaymentError] = useState("");
+  const [paymentBusy, setPaymentBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -60,6 +62,23 @@ export default function CustomerOrderDetailPage() {
     });
     return () => { active = false; };
   }, [orderId, router]);
+
+  async function resumePayment() {
+    if (!order?.id || paymentBusy) return;
+    setPaymentBusy(true);
+    setPaymentError("");
+    try {
+      const payment = await initializePayment(order.id);
+      if (!payment?.authorization_url) throw new Error("The payment provider did not return a checkout link. Please try again.");
+      window.location.assign(payment.authorization_url);
+    } catch (err) {
+      setPaymentError(err.response?.data?.message || err.message || "Unable to restart payment.");
+      setPaymentBusy(false);
+    }
+  }
+
+  const reservationActive = order?.reservation_expires_at &&
+    new Date(order.reservation_expires_at).getTime() > Date.now();
 
   if (!ready) return <main className="auth-page"><section className="auth-card"><p>Loading order...</p></section></main>;
 
@@ -144,7 +163,19 @@ export default function CustomerOrderDetailPage() {
                 ))}
               </section>
             )}
-            {order.order_status === "PENDING_PAYMENT" && <p className="account-muted">This order is awaiting payment. Your stock reservation expires at {formatDate(order.reservation_expires_at)}.</p>}
+            {order.order_status === "PENDING_PAYMENT" && (
+              <section className="order-payment-resume">
+                <div>
+                  <strong>Payment not completed</strong>
+                  <p>{reservationActive
+                    ? `Your stock is reserved until ${formatDate(order.reservation_expires_at)}. You can safely return to Paystack to complete payment.`
+                    : `The stock reservation expired at ${formatDate(order.reservation_expires_at)}. Please place a new order from your shopping bag.`}</p>
+                </div>
+                {reservationActive && <button type="button" onClick={resumePayment} disabled={paymentBusy}>{paymentBusy ? "CONNECTING TO PAYSTACK..." : "CONTINUE TO PAYMENT"}</button>}
+                {paymentError && <p className="checkout-error" role="alert">{paymentError}</p>}
+                {!reservationActive && <Link href="/shop" className="order-view-link">SHOP AGAIN</Link>}
+              </section>
+            )}
           </>
         ) : null}
       </section>
