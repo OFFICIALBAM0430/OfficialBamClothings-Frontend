@@ -47,11 +47,16 @@ export default function CheckoutPage() {
   }, [router]);
 
   useEffect(() => {
-    if (!sessionStorage.getItem("obc_access_token")) {
-      router.replace("/login");
-      return;
-    }
-    loadAddresses();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      if (!sessionStorage.getItem("obc_access_token")) {
+        router.replace("/login");
+        return;
+      }
+      loadAddresses();
+    });
+    return () => { active = false; };
   }, [loadAddresses, router]);
 
   function updateField(event) {
