@@ -61,7 +61,7 @@ export default function LoginPage() {
     <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => router.replace("/account")} onError={setError} />
     <button type="button" className="auth-resend-button" onClick={resendVerification} disabled={resending}>{resending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}</button>
     {resendMessage && <p className="auth-resend-message" role="status">{resendMessage}</p>}
-    <p className="auth-switch">New to OfficialBam? <Link href="/register">Create an account</Link></p>
+    <p className="auth-switch">New to OfficialBam? <Link href={"/register" + (new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("next") ? "?next=" + encodeURIComponent(new URLSearchParams(window.location.search).get("next")) : "")}>Create an account</Link></p>
     <Link href="/shop" className="auth-back">← BACK TO THE COLLECTION</Link>
   </section></main>;
 }
