@@ -26,7 +26,7 @@ export default function CustomerOrdersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadOrders = useCallback(async (requestedPage = page) => {
+  const loadOrders = useCallback(async (requestedPage = 1) => {
     setLoading(true);
     setError("");
     try {
