@@ -43,10 +43,13 @@ Sign in with an account whose backend role is `ADMIN` or `SUPER_ADMIN`. Admin ac
 - `/admin` — store, customer, order and paid revenue overview
 - `/admin/products` — product publishing, variants and Cloudinary image upload
 - `/admin/categories` — category management
-- `/admin/inventory` — stock visibility and adjustments
+- `/admin/inventory` — stock receiving, stock visibility and adjustments
 - `/admin/orders` and `/admin/orders/[orderId]` — order review and shipment registration
 - `/admin/shipping` — delivery zones and service rates
 - `/admin/coupons` — promotional codes and redemption controls
+- `/admin/suppliers` — supplier onboarding, product approvals and inventory locations
+- `/admin/security` — authenticator enrollment and finance step-up verification (Super Admin)
+- `/admin/refunds` — refund exception reconciliation (Super Admin)
 - `/admin/users` — customer account search and status management
 
 ## Validation
