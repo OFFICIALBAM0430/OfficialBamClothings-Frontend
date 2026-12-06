@@ -39,7 +39,7 @@ export default function CustomerOrdersPage() {
     } finally {
       setLoading(false);
     }
-  }, [page]);
+  }, []);
 
   useEffect(() => {
     let active = true;
