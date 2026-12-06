@@ -81,4 +81,62 @@ export function getStartingVariant(product) {
   }, null);
 }
 
+// Customer authentication session helpers (MVP browser session).
+export function saveAuthSession(data) {
+  if (typeof window === "undefined") return;
+  sessionStorage.setItem("obc_access_token", data.access_token);
+  sessionStorage.setItem("obc_refresh_token", data.refresh_token);
+  sessionStorage.setItem("obc_user", JSON.stringify(data.user));
+}
+
+export function clearAuthSession() {
+  if (typeof window === "undefined") return;
+  sessionStorage.removeItem("obc_access_token");
+  sessionStorage.removeItem("obc_refresh_token");
+  sessionStorage.removeItem("obc_user");
+}
+
+export function getCurrentUser() {
+  if (typeof window === "undefined") return null;
+  try {
+    const value = sessionStorage.getItem("obc_user");
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
+
+api.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = sessionStorage.getItem("obc_access_token");
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export async function registerCustomer(formData) {
+  const response = await api.post("/auth/register", formData);
+  return unwrapData(response.data);
+}
+
+export async function loginCustomer(credentials) {
+  const response = await api.post("/auth/login", credentials);
+  const data = unwrapData(response.data);
+  saveAuthSession(data);
+  return data;
+}
+
+export async function verifyCustomerEmail(token) {
+  const response = await api.post("/auth/verify-email", { token });
+  return unwrapData(response.data);
+}
+
+export async function logoutCustomer() {
+  try {
+    await api.post("/auth/logout");
+  } finally {
+    clearAuthSession();
+  }
+}
+
 export default api;
