@@ -159,4 +159,37 @@ export async function removeCartItem(itemId) {
   return unwrapData(response.data);
 }
 
+export async function getAddresses() {
+  const response = await api.get("/addresses");
+  return unwrapData(response.data);
+}
+
+export async function createAddress(payload) {
+  const response = await api.post("/addresses", payload);
+  return unwrapData(response.data);
+}
+
+export async function getShippingQuotes(shippingAddressId) {
+  const response = await api.post("/shipping/quotes", { shipping_address_id: shippingAddressId });
+  return unwrapData(response.data);
+}
+
+export async function createOrder(shippingQuoteId, billingAddressId = null, idempotencyKey) {
+  const response = await api.post("/orders", {
+    shipping_quote_id: shippingQuoteId,
+    billing_address_id: billingAddressId,
+  }, { headers: { "Idempotency-Key": idempotencyKey } });
+  return unwrapData(response.data);
+}
+
+export async function initializePayment(orderId) {
+  const response = await api.post("/payments/initialize", { order_id: orderId });
+  return unwrapData(response.data);
+}
+
+export async function verifyPayment(reference) {
+  const response = await api.get(`/payments/${encodeURIComponent(reference)}/verify`);
+  return unwrapData(response.data);
+}
+
 export default api;
