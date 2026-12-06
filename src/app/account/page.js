@@ -268,7 +268,7 @@ export default function AccountPage() {
             </form>
           )}
         </section>
-        <div className="account-bottom-links"><Link href="/account/orders">VIEW ORDER HISTORY</Link><Link href="/shop">CONTINUE SHOPPING</Link><Link href="/cart">VIEW SHOPPING BAG</Link></div>
+        <div className="account-bottom-links"><Link href="/account/orders">VIEW ORDER HISTORY</Link><Link href="/account/wishlist">MY WISHLIST</Link><Link href="/shop">CONTINUE SHOPPING</Link><Link href="/cart">VIEW SHOPPING BAG</Link></div>
       </section>
       <footer className="shop-footer">© {new Date().getFullYear()} OfficialBamClothings. All rights reserved.</footer>
     </main>
