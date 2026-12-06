@@ -53,7 +53,14 @@ export default function AccountPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState(null);
-  const [form, setForm] = useState(emptyAddress);\n  const [profileForm,setProfileForm]=useState({first_name:"",last_name:"",phone:""});\n  const [profileSaving,setProfileSaving]=useState(false);\n  const [profileMessage,setProfileMessage]=useState("");\n  const [profileError,setProfileError]=useState("");\n  const [passwordForm,setPasswordForm]=useState({current_password:"",new_password:"",confirm_password:""});\n  const [passwordSaving,setPasswordSaving]=useState(false);\n  const [passwordError,setPasswordError]=useState("");
+  const [form, setForm] = useState(emptyAddress);
+  const [profileForm,setProfileForm]=useState({first_name:"",last_name:"",phone:""});
+  const [profileSaving,setProfileSaving]=useState(false);
+  const [profileMessage,setProfileMessage]=useState("");
+  const [profileError,setProfileError]=useState("");
+  const [passwordForm,setPasswordForm]=useState({current_password:"",new_password:"",confirm_password:""});
+  const [passwordSaving,setPasswordSaving]=useState(false);
+  const [passwordError,setPasswordError]=useState("");
 
   const loadAddresses = useCallback(async () => {
     setAddressError("");
