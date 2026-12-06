@@ -143,7 +143,7 @@ function ShopContent() {
           <Link href="/">HOME</Link>
           <Link href="/shop" className="active">SHOP</Link>
         </nav>
-        <Link href="/" className="shop-home-link">BACK TO HOME</Link>
+        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/cart">SHOPPING BAG</Link></div>
       </header>
 
       <section className="shop-hero">
