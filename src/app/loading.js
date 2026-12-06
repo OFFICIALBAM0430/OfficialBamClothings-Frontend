@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="auth-page"><section className="auth-card route-loading"><span className="loading-spinner"/><p className="auth-description">Preparing your OfficialBam experience…</p></section></main>;}
