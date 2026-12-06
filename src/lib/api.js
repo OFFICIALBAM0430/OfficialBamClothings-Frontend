@@ -253,6 +253,19 @@ export async function createOrder(shippingQuoteId, billingAddressId = null, idem
   return unwrapData(response.data);
 }
 
+export async function getCustomerOrders({ page = 1, limit = 10 } = {}) {
+  const response = await api.get("/orders", { params: { page, limit } });
+  return {
+    orders: unwrapData(response.data) || [],
+    pagination: response.data.pagination || null,
+  };
+}
+
+export async function getCustomerOrder(orderId) {
+  const response = await api.get(`/orders/${encodeURIComponent(orderId)}`);
+  return unwrapData(response.data);
+}
+
 export async function initializePayment(orderId) {
   const response = await api.post("/payments/initialize", { order_id: orderId });
   return unwrapData(response.data);
