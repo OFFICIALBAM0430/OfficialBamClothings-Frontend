@@ -364,4 +364,54 @@ export async function createAdminShipment(orderId, payload) {
   return unwrapData(response.data);
 }
 
+
+export async function requestPasswordReset(email) {
+  const response = await api.post("/auth/password/forgot", { email });
+  return response.data;
+}
+export async function resetCustomerPassword(token, password) {
+  const response = await api.post("/auth/password/reset", { token, password });
+  return unwrapData(response.data);
+}
+export async function changeCustomerPassword(currentPassword, newPassword) {
+  const response = await api.patch("/auth/password", { current_password: currentPassword, new_password: newPassword });
+  clearAuthSession();
+  return unwrapData(response.data);
+}
+export async function updateCustomerProfile(payload) {
+  const response = await api.patch("/auth/profile", payload);
+  const data = unwrapData(response.data);
+  if (typeof window !== "undefined") {
+    const current = getCurrentUser() || {};
+    sessionStorage.setItem("obc_user", JSON.stringify({ ...current, ...data }));
+  }
+  return data;
+}
+export async function googleSignInCustomer(idToken) {
+  const response = await api.post("/auth/google", { id_token: idToken });
+  const data = unwrapData(response.data);
+  saveAuthSession(data);
+  return data;
+}
+export async function getShippingZones() {
+  const response = await api.get("/shipping/zones");
+  return unwrapData(response.data) || [];
+}
+export async function createShippingZone(payload) {
+  const response = await api.post("/shipping/zones", payload);
+  return unwrapData(response.data);
+}
+export async function updateShippingZone(zoneId, payload) {
+  const response = await api.patch(`/shipping/zones/${encodeURIComponent(zoneId)}`, payload);
+  return unwrapData(response.data);
+}
+export async function createShippingRate(zoneId, payload) {
+  const response = await api.post(`/shipping/zones/${encodeURIComponent(zoneId)}/rates`, payload);
+  return unwrapData(response.data);
+}
+export async function updateShippingRate(rateId, payload) {
+  const response = await api.patch(`/shipping/rates/${encodeURIComponent(rateId)}`, payload);
+  return unwrapData(response.data);
+}
+
 export default api;
