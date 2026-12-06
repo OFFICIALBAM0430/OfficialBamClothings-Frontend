@@ -8,8 +8,6 @@ import {
   X,
   Search,
   ShoppingBag,
-  Instagram,
-  Facebook,
 } from "lucide-react";
 
 const collections = [
@@ -174,8 +172,8 @@ export default function Home() {
           </div>
           <div className="footer-column">
             <h4>FOLLOW US</h4>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={16} /> Instagram</a>
-            <a href="https://www.facebook.com/officialbam0430" target="_blank" rel="noreferrer"><Facebook size={16} /> Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><span aria-hidden="true">◎</span> Instagram</a>
+            <a href="https://www.facebook.com/officialbam0430" target="_blank" rel="noreferrer"><span aria-hidden="true">f</span> Facebook</a>
           </div>
         </div>
         <div className="footer-bottom">
