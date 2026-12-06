@@ -414,4 +414,17 @@ export async function updateShippingRate(rateId, payload) {
   return unwrapData(response.data);
 }
 
+export async function getWishlist() {
+  const response = await api.get("/wishlist");
+  return unwrapData(response.data) || [];
+}
+export async function addWishlistProduct(productId) {
+  const response = await api.post(`/wishlist/products/${encodeURIComponent(productId)}`);
+  return unwrapData(response.data);
+}
+export async function removeWishlistProduct(productId) {
+  const response = await api.delete(`/wishlist/products/${encodeURIComponent(productId)}`);
+  return unwrapData(response.data);
+}
+
 export default api;
