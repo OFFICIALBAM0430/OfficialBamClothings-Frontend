@@ -229,7 +229,7 @@ function ShopContent() {
         </div>
       </section>
 
-      <footer className="shop-footer">© {new Date().getFullYear()} OfficialBamClothings. All rights reserved.</footer>
+      <footer className="shop-footer shop-footer-links">© {new Date().getFullYear()} OfficialBamClothings. <Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/faq">FAQ</Link><Link href="/shipping">Shipping</Link><Link href="/returns">Returns</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></footer>
     </main>
   );
 }
