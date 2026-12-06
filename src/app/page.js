@@ -8,6 +8,7 @@ import {
   X,
   Search,
   ShoppingBag,
+  UserRound,
 } from "lucide-react";
 
 const collections = [
@@ -65,7 +66,8 @@ export default function Home() {
 
         <div className="header-actions">
           <Link href="/shop" aria-label="Search and shop products"><Search size={19} /></Link>
-          <Link href="/shop" aria-label="Shopping bag and shop products"><ShoppingBag size={19} /></Link>
+          <Link href="/account" aria-label="My account"><UserRound size={19} /></Link>
+          <Link href="/cart" aria-label="Shopping bag"><ShoppingBag size={19} /></Link>
         </div>
       </header>
 
@@ -160,6 +162,8 @@ export default function Home() {
           <div className="footer-column">
             <h4>EXPLORE</h4>
             <Link href="/shop">Shop all</Link>
+            <Link href="/account">My account</Link>
+            <Link href="/cart">Shopping bag</Link>
             <Link href="/shop?category=men">Men</Link>
             <Link href="/shop?category=women">Women</Link>
             <Link href="/shop?category=accessories">Accessories</Link>
