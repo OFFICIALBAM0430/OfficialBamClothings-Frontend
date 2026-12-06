@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { getCart, updateCartItem, removeCartItem, getGuestCart, updateGuestCartItem, removeGuestCartItem, mergeGuestCart, formatMoney } from "@/lib/api";
+import { getCart, updateCartItem, removeCartItem, getGuestCart, updateGuestCartItem, removeGuestCartItem, mergeGuestCart, formatMoney, isCustomerSession } from "@/lib/api";
 
 export default function CartPage() {
   const [cart, setCart] = useState(null);
@@ -13,7 +13,7 @@ export default function CartPage() {
   const loadCart = useCallback(async () => {
     setError("");
     try {
-      if (sessionStorage.getItem("obc_access_token")) {
+      if (isCustomerSession()) {
         await mergeGuestCart();
         const data = await getCart();
         setCart(data);
@@ -35,7 +35,7 @@ export default function CartPage() {
     if (quantity < 1 || quantity > 50) return;
     setBusyItem(String(item.id));
     try {
-      const updated = sessionStorage.getItem("obc_access_token")
+      const updated = isCustomerSession()
         ? await updateCartItem(item.id, quantity)
         : updateGuestCartItem(item.id, quantity);
       setCart(updated);
@@ -49,7 +49,7 @@ export default function CartPage() {
   async function removeItem(item) {
     setBusyItem(String(item.id));
     try {
-      const updated = sessionStorage.getItem("obc_access_token")
+      const updated = isCustomerSession()
         ? await removeCartItem(item.id)
         : removeGuestCartItem(item.id);
       setCart(updated);
@@ -108,8 +108,8 @@ export default function CartPage() {
               <h2>Order Summary</h2>
               <div><span>Items ({cart.item_count})</span><strong>{formatMoney(cart.subtotal_minor, cart.currency_code || "NGN")}</strong></div>
               <p>Shipping and delivery options are calculated during checkout.</p>
-              <Link href={typeof window !== "undefined" && sessionStorage.getItem("obc_access_token") ? "/checkout" : "/login?next=/checkout"} className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
-              {!((typeof window !== "undefined") && sessionStorage.getItem("obc_access_token")) && <p className="cart-summary-link">Sign in or create an account to complete your purchase. Your shopping bag will be kept.</p>}
+              <Link href={isCustomerSession() ? "/checkout" : "/login?next=/checkout"} className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
+              {!isCustomerSession() && <p className="cart-summary-link">Sign in or create an account to complete your purchase. Your shopping bag will be kept.</p>}
               <Link href="/shop" className="cart-summary-link">Continue shopping</Link>
             </aside>
           </div>
