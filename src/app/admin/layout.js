@@ -15,8 +15,8 @@ const nav = [
   { href: "/admin/shipping", label: "Shipping", icon: Truck },
   { href: "/admin/coupons", label: "Coupons", icon: Gift },
   { href: "/admin/suppliers", label: "Suppliers", icon: UsersRound },
-  { href: "/admin/security", label: "Security", icon: ShieldCheck },
-  { href: "/admin/refunds", label: "Refunds", icon: RotateCcw },
+  { href: "/admin/security", label: "Security", icon: ShieldCheck, roles: ["SUPER_ADMIN"] },
+  { href: "/admin/refunds", label: "Refunds", icon: RotateCcw, roles: ["SUPER_ADMIN"] },
   { href: "/admin/users", label: "Customers", icon: Users },
 ];
 
@@ -63,7 +63,7 @@ export default function AdminLayout({ children }) {
         <Link href="/" className="admin-brand">OFFICIAL<span>BAM</span><small>ADMINISTRATION</small></Link>
         <p className="admin-nav-caption">WORKSPACE</p>
         <nav>
-          {nav.map(({ href, label, icon: Icon }) => (
+          {nav.filter((item) => !item.roles || item.roles.includes(String(user?.role || "").toUpperCase())).map(({ href, label, icon: Icon }) => (
             <Link href={href} key={href} className={pathname === href || (href !== "/admin" && pathname.startsWith(href)) ? "active" : ""}>
               <Icon size={17} /> {label}
             </Link>
