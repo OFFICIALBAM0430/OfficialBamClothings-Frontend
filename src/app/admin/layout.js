@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Users, Package, Tags, Store, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, Package, Tags, Store, LogOut, Boxes } from "lucide-react";
 import { getCurrentUser, logoutCustomer } from "@/lib/api";
 
 const nav = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Tags },
+  { href: "/admin/inventory", label: "Inventory", icon: Boxes },
   { href: "/admin/users", label: "Customers", icon: Users },
 ];
 
