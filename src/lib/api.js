@@ -187,6 +187,11 @@ export async function verifyCustomerEmail(token) {
   return unwrapData(response.data);
 }
 
+export async function resendCustomerVerification(email) {
+  const response = await api.post("/auth/resend-verification", { email });
+  return response.data;
+}
+
 export async function logoutCustomer() {
   try {
     await api.post("/auth/logout");
