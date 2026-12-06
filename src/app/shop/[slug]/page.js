@@ -27,10 +27,8 @@ export default function ProductDetailsPage() {
       setError("");
 
       try {
-        // The backend currently exposes the public catalogue list, but no
-        // confirmed product-by-slug route. Find the product in that list.
-        const result = await getProducts();
-        const match = result.products.find((item) => item.slug === slug);
+        // Fetch the product directly using the public slug endpoint.
+        const match = await getProductBySlug(slug);
 
         if (!active) return;
 
