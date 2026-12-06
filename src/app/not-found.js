@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="auth-page"><section className="auth-card not-found-card"><p className="auth-eyebrow">404 · PAGE NOT FOUND</p><h1>This page isn’t in the collection.</h1><p className="auth-description">The page may have moved or the link may be incorrect. Let’s get you back to the pieces that matter.</p><Link href="/shop" className="auth-submit auth-submit-link">EXPLORE THE COLLECTION</Link><Link href="/" className="auth-back">RETURN HOME</Link></section></main>;}
