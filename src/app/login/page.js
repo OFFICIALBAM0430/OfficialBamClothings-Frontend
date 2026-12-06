@@ -3,13 +3,32 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { loginCustomer } from "@/lib/api";
+import { loginCustomer, resendCustomerVerification } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState("");
+
+  async function resendVerification() {
+    if (!form.email.trim()) {
+      setResendMessage("Enter your email address above first.");
+      return;
+    }
+    setResending(true);
+    setResendMessage("");
+    try {
+      const response = await resendCustomerVerification(form.email.trim());
+      setResendMessage(response.message || "If your account needs verification, a new email has been sent.");
+    } catch (err) {
+      setResendMessage(err.response?.data?.message || "Unable to resend the verification email right now.");
+    } finally {
+      setResending(false);
+    }
+  }
 
   async function submit(event) {
     event.preventDefault();
@@ -34,6 +53,8 @@ export default function LoginPage() {
       {error && <p className="auth-alert error">{error}</p>}
       <button className="auth-submit" disabled={busy}>{busy ? "SIGNING IN..." : "SIGN IN"}</button>
     </form>
+    <button type="button" className="auth-resend-button" onClick={resendVerification} disabled={resending}>{resending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}</button>
+    {resendMessage && <p className="auth-resend-message" role="status">{resendMessage}</p>}
     <p className="auth-switch">New to OfficialBam? <Link href="/register">Create an account</Link></p>
     <Link href="/shop" className="auth-back">← BACK TO THE COLLECTION</Link>
   </section></main>;
