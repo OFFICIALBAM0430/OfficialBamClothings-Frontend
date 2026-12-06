@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, SlidersHorizontal, ArrowUpDown, RefreshCw } from "lucide-react";
 import { getCategories, getProducts, getProductImage, getStartingVariant, formatMoney } from "@/lib/api";
@@ -14,7 +14,7 @@ export default function ShopPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadShop() {
+  const loadShop = useCallback(async () => {
     setLoading(true);
     setError("");
 
@@ -36,14 +36,14 @@ export default function ShopPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const initialCategory = params.get("category");
     if (initialCategory) setSelectedCategory(initialCategory.toLowerCase());
     loadShop();
-  }, []);
+  }, [loadShop]);
 
   const categoryOptions = useMemo(() => {
     const combined = new Map();
