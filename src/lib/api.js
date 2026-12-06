@@ -472,7 +472,7 @@ export async function googleSignInCustomer(idToken) {
   const response = await api.post("/auth/google", { id_token: idToken });
   const data = unwrapData(response.data);
   saveAuthSession(data);
-  await mergeGuestCart();
+  await mergeGuestCart().catch(() => {});
   return data;
 }
 
