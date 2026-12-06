@@ -111,6 +111,23 @@ export function getCurrentUser() {
   }
 }
 
+export function isCustomerSession() {
+  return Boolean(
+    typeof window !== "undefined" &&
+    sessionStorage.getItem("obc_access_token") &&
+    String(getCurrentUser()?.role || "").toUpperCase() === "CUSTOMER"
+  );
+}
+
+export function isAdminSession() {
+  const role = String(getCurrentUser()?.role || "").toUpperCase();
+  return Boolean(
+    typeof window !== "undefined" &&
+    sessionStorage.getItem("obc_access_token") &&
+    (role === "ADMIN" || role === "SUPER_ADMIN")
+  );
+}
+
 let refreshRequest = null;
 
 async function refreshAuthSession() {
@@ -184,7 +201,9 @@ export async function loginCustomer(credentials) {
   const response = await api.post("/auth/login", credentials);
   const data = unwrapData(response.data);
   saveAuthSession(data);
-  await mergeGuestCart().catch(() => {});
+  if (String(data.user?.role || "").toUpperCase() === "CUSTOMER") {
+    await mergeGuestCart().catch(() => {});
+  }
   return data;
 }
 
@@ -477,7 +496,9 @@ export async function googleSignInCustomer(idToken) {
   const response = await api.post("/auth/google", { id_token: idToken });
   const data = unwrapData(response.data);
   saveAuthSession(data);
-  await mergeGuestCart().catch(() => {});
+  if (String(data.user?.role || "").toUpperCase() === "CUSTOMER") {
+    await mergeGuestCart().catch(() => {});
+  }
   return data;
 }
 
