@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getProductBySlug, getProductImage, getActiveVariants, formatMoney, addCartItem, getWishlist, addWishlistProduct, removeWishlistProduct } from "@/lib/api";
+import { getProductBySlug, getProductImage, getActiveVariants, formatMoney, addCartItem, addGuestCartItem, getWishlist, addWishlistProduct, removeWishlistProduct } from "@/lib/api";
 
 export default function ProductDetailsPage() {
   const params = useParams();
@@ -70,14 +70,15 @@ export default function ProductDetailsPage() {
       setCartMessage("Please choose an available option first.");
       return;
     }
-    if (typeof window === "undefined" || !sessionStorage.getItem("obc_access_token")) {
-      router.push("/login");
-      return;
-    }
+    if (typeof window === "undefined") return;
     setAddingToCart(true);
     setCartMessage("");
     try {
-      await addCartItem(selectedVariant.id, 1);
+      if (sessionStorage.getItem("obc_access_token")) {
+        await addCartItem(selectedVariant.id, 1);
+      } else {
+        addGuestCartItem(product, selectedVariant, 1);
+      }
       setCartMessage("Added to your shopping bag.");
     } catch (err) {
       setCartMessage(err.response?.data?.message || err.message || "Unable to add this item.");
@@ -146,7 +147,7 @@ export default function ProductDetailsPage() {
                 {addingToCart ? "ADDING..." : "ADD TO SHOPPING BAG"}
               </button>
               {cartMessage && <p className="cart-feedback" role="status">{cartMessage}</p>}
-              <p className="detail-note">Sign in to add this item to your shopping bag. Your selected option will be added to your account cart.</p>
+              <p className="detail-note">You can add items to your shopping bag now. Sign in or create an account when you are ready to check out.</p>
               <div className="product-action-links">
                 <Link href="/cart" className="back-to-shop">View shopping bag</Link>
                 <Link href="/shop" className="back-to-shop"><ArrowLeft size={14} /> Continue shopping</Link>
