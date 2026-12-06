@@ -109,7 +109,7 @@ export default function CartPage() {
               <h2>Order Summary</h2>
               <div><span>Items ({cart.item_count})</span><strong>{formatMoney(cart.subtotal_minor, cart.currency_code || "NGN")}</strong></div>
               <p>Shipping and delivery options are calculated during checkout.</p>
-              <button type="button" disabled className="cart-checkout-button">CHECKOUT COMING NEXT</button>
+              <Link href="/checkout" className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
               <Link href="/shop" className="cart-summary-link">Continue shopping</Link>
             </aside>
           </div>
