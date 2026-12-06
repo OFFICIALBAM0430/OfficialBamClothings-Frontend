@@ -1,0 +1,43 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Users, Package, Truck, AlertTriangle, RefreshCw, ArrowUpRight } from "lucide-react";
+import { getAdminDashboard } from "@/lib/api";
+
+const number = (value) => new Intl.NumberFormat("en-NG").format(Number(value || 0));
+
+export default function AdminDashboardPage() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function load() {
+    setLoading(true); setError("");
+    try { setData(await getAdminDashboard()); }
+    catch (err) { setError(err.response?.data?.message || err.message || "Unable to load dashboard."); }
+    finally { setLoading(false); }
+  }
+
+  useEffect(() => { load(); }, []);
+
+  const cards = [
+    { label: "Total customers", value: data?.users?.total, detail: `${number(data?.users?.active)} active`, icon: Users },
+    { label: "Products", value: data?.products?.total, detail: "Across the catalogue", icon: Package },
+    { label: "Active suppliers", value: data?.suppliers?.active, detail: "Supplier accounts", icon: Truck },
+    { label: "Low stock records", value: data?.inventory?.lowStockRecords, detail: `${number(data?.inventory?.records)} inventory records`, icon: AlertTriangle },
+  ];
+
+  return <div className="admin-dashboard">
+    <div className="admin-page-heading"><div><p className="admin-eyebrow">CONTROL CENTRE</p><h1>Dashboard</h1><p>Welcome back. Here’s an overview of your store.</p></div><button className="admin-outline-button" onClick={load} disabled={loading}><RefreshCw size={15}/> Refresh</button></div>
+    {error && <div className="admin-alert error">{error}</div>}
+    {loading && !data ? <div className="admin-panel admin-loading-inline">Loading store metrics…</div> : <>
+      <div className="admin-stat-grid">{cards.map(({label,value,detail,icon:Icon})=><article className="admin-stat-card" key={label}><div className="admin-stat-top"><span>{label}</span><Icon size={19}/></div><strong>{number(value)}</strong><small>{detail}</small></article>)}</div>
+      <div className="admin-dashboard-grid">
+        <section className="admin-panel"><p className="admin-eyebrow">CUSTOMER ACCOUNTS</p><h2>Account activity</h2><div className="admin-metric-row"><span>Active customers</span><strong>{number(data?.users?.active)}</strong></div><div className="admin-metric-row"><span>Pending verification</span><strong>{number(data?.users?.pendingVerification)}</strong></div><Link className="admin-text-link" href="/admin/users">Manage customers <ArrowUpRight size={14}/></Link></section>
+        <section className="admin-panel"><p className="admin-eyebrow">INVENTORY HEALTH</p><h2>Stock overview</h2><div className="admin-metric-row"><span>Inventory records</span><strong>{number(data?.inventory?.records)}</strong></div><div className="admin-metric-row"><span>At or below reorder level</span><strong className={Number(data?.inventory?.lowStockRecords)>0?"admin-warning-text":""}>{number(data?.inventory?.lowStockRecords)}</strong></div><Link className="admin-text-link" href="/admin/products">Manage products <ArrowUpRight size={14}/></Link></section>
+      </div>
+      <section className="admin-panel admin-quick-actions"><div><p className="admin-eyebrow">QUICK ACTIONS</p><h2>Manage your store</h2></div><div><Link href="/admin/products">Add or update products</Link><Link href="/admin/categories">Create a category</Link><Link href="/admin/users">Review customer accounts</Link></div></section>
+    </>}
+  </div>;
+}
