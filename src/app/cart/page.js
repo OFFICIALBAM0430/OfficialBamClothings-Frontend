@@ -29,11 +29,16 @@ export default function CartPage() {
   }, [router]);
 
   useEffect(() => {
-    if (!sessionStorage.getItem("obc_access_token")) {
-      router.replace("/login");
-      return;
-    }
-    loadCart();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      if (!sessionStorage.getItem("obc_access_token")) {
+        router.replace("/login");
+        return;
+      }
+      loadCart();
+    });
+    return () => { active = false; };
   }, [loadCart, router]);
 
   async function changeQuantity(item, quantity) {
