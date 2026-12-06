@@ -184,7 +184,7 @@ export async function loginCustomer(credentials) {
   const response = await api.post("/auth/login", credentials);
   const data = unwrapData(response.data);
   saveAuthSession(data);
-  await mergeGuestCart();
+  await mergeGuestCart().catch(() => {});
   return data;
 }
 
