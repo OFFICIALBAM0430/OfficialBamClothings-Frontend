@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createAddress, createOrder, getAddresses, getShippingQuotes, initializePayment, formatMoney, validateCoupon } from "@/lib/api";
+import { createAddress, createOrder, getAddresses, getShippingQuotes, initializePayment, formatMoney, validateCoupon, getCurrentUser, isCustomerSession } from "@/lib/api";
 
 const emptyAddress = {
   address_type: "SHIPPING",
@@ -57,8 +57,8 @@ export default function CheckoutPage() {
     let active = true;
     Promise.resolve().then(() => {
       if (!active) return;
-      if (!sessionStorage.getItem("obc_access_token")) {
-        router.replace("/login");
+      if (!isCustomerSession()) {
+        router.replace(getCurrentUser() ? "/admin" : "/login?next=/checkout");
         return;
       }
       loadAddresses();
