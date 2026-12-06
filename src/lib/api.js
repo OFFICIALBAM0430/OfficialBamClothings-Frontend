@@ -184,6 +184,7 @@ export async function loginCustomer(credentials) {
   const response = await api.post("/auth/login", credentials);
   const data = unwrapData(response.data);
   saveAuthSession(data);
+  await mergeGuestCart();
   return data;
 }
 
@@ -202,6 +203,80 @@ export async function logoutCustomer() {
     await api.post("/auth/logout");
   } finally {
     clearAuthSession();
+  }
+}
+
+const GUEST_CART_KEY = "obc_guest_cart";
+
+export function getGuestCart() {
+  if (typeof window === "undefined") return { items: [], item_count: 0, subtotal_minor: 0, currency_code: null };
+  try {
+    const items = JSON.parse(localStorage.getItem(GUEST_CART_KEY) || "[]");
+    return {
+      items,
+      item_count: items.reduce((sum, item) => sum + item.quantity, 0),
+      subtotal_minor: items.reduce((sum, item) => sum + item.line_total_minor, 0),
+      currency_code: items.length && items.every((item) => item.currency_code === items[0].currency_code) ? items[0].currency_code : null,
+    };
+  } catch {
+    return { items: [], item_count: 0, subtotal_minor: 0, currency_code: null };
+  }
+}
+
+function saveGuestCart(items) {
+  if (typeof window !== "undefined") localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items));
+  return getGuestCart();
+}
+
+export function addGuestCartItem(product, variant, quantity = 1) {
+  if (!product?.id || !variant?.id) throw new Error("Choose an available product option first.");
+  const cart = getGuestCart();
+  const currency = variant.currency_code || "NGN";
+  if (cart.items.length && cart.items.some((item) => item.currency_code !== currency)) {
+    throw new Error("Your shopping bag can contain items in one currency only. Remove the other currency items first.");
+  }
+  const existing = cart.items.find((item) => String(item.variant_id) === String(variant.id));
+  const nextQuantity = (existing?.quantity || 0) + quantity;
+  if (nextQuantity > 50) throw new Error("Maximum quantity per item is 50.");
+  const image = getProductImage(product);
+  const normalized = {
+    id: "guest-" + variant.id,
+    variant_id: variant.id,
+    product: { id: product.id, name: product.name, slug: product.slug, status: product.status || "ACTIVE" },
+    sku: variant.sku,
+    variant_status: variant.status,
+    size: variant.size,
+    color: variant.color,
+    quantity: nextQuantity,
+    unit_price_minor: Number(variant.price_minor),
+    currency_code: currency,
+    line_total_minor: Number(variant.price_minor) * nextQuantity,
+    images: image ? [{ image_url: image, is_primary: true }] : [],
+  };
+  const items = existing
+    ? cart.items.map((item) => String(item.variant_id) === String(variant.id) ? normalized : item)
+    : [...cart.items, normalized];
+  return saveGuestCart(items);
+}
+
+export function updateGuestCartItem(itemId, quantity) {
+  const items = getGuestCart().items.map((item) => String(item.id) === String(itemId)
+    ? { ...item, quantity, line_total_minor: item.unit_price_minor * quantity }
+    : item);
+  return saveGuestCart(items);
+}
+
+export function removeGuestCartItem(itemId) {
+  return saveGuestCart(getGuestCart().items.filter((item) => String(item.id) !== String(itemId)));
+}
+
+export async function mergeGuestCart() {
+  if (typeof window === "undefined" || !sessionStorage.getItem("obc_access_token")) return;
+  const items = getGuestCart().items;
+  for (const item of items) {
+    await api.post("/cart/items", { variant_id: item.variant_id, quantity: item.quantity });
+    const remaining = getGuestCart().items.filter((entry) => String(entry.variant_id) !== String(item.variant_id));
+    saveGuestCart(remaining);
   }
 }
 
@@ -397,6 +472,7 @@ export async function googleSignInCustomer(idToken) {
   const response = await api.post("/auth/google", { id_token: idToken });
   const data = unwrapData(response.data);
   saveAuthSession(data);
+  await mergeGuestCart();
   return data;
 }
 
