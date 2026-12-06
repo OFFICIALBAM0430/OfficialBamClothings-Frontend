@@ -250,10 +250,11 @@ export async function getShippingQuotes(shippingAddressId) {
   return unwrapData(response.data);
 }
 
-export async function createOrder(shippingQuoteId, billingAddressId = null, idempotencyKey) {
+export async function createOrder(shippingQuoteId, billingAddressId = null, idempotencyKey, couponCode = null) {
   const response = await api.post("/orders", {
     shipping_quote_id: shippingQuoteId,
     billing_address_id: billingAddressId,
+    coupon_code: couponCode || null,
   }, { headers: { "Idempotency-Key": idempotencyKey } });
   return unwrapData(response.data);
 }
@@ -398,6 +399,24 @@ export async function googleSignInCustomer(idToken) {
   saveAuthSession(data);
   return data;
 }
+
+export async function validateCoupon(code) {
+  const response = await api.post("/coupons/validate", { code });
+  return unwrapData(response.data);
+}
+export async function getAdminCoupons() {
+  const response = await api.get("/coupons/admin");
+  return unwrapData(response.data) || [];
+}
+export async function createAdminCoupon(payload) {
+  const response = await api.post("/coupons/admin", payload);
+  return unwrapData(response.data);
+}
+export async function updateAdminCoupon(couponId, payload) {
+  const response = await api.patch(`/coupons/admin/${encodeURIComponent(couponId)}`, payload);
+  return unwrapData(response.data);
+}
+
 export async function getShippingZones() {
   const response = await api.get("/shipping/zones");
   return unwrapData(response.data) || [];
