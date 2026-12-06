@@ -473,4 +473,34 @@ export async function createAdminInventoryLocation(payload) {
   return unwrapData(response.data);
 }
 
+
+export async function getAdminMfaStatus() {
+  const response = await api.get("/admin/mfa/status");
+  return unwrapData(response.data);
+}
+export async function beginAdminMfaEnrollment(currentPassword) {
+  const response = await api.post("/admin/mfa/enroll", { current_password: currentPassword });
+  return unwrapData(response.data);
+}
+export async function confirmAdminMfaEnrollment(code) {
+  const response = await api.post("/admin/mfa/confirm-enrollment", { code });
+  return response.data;
+}
+export async function verifyAdminMfaChallenge(code) {
+  const response = await api.post("/admin/mfa/challenge", { code });
+  return unwrapData(response.data);
+}
+export async function requestAdminRefund(orderId, amountMinor, reason) {
+  const response = await api.post(`/refunds/admin/orders/${encodeURIComponent(orderId)}/refunds`, { amount_minor: Number(amountMinor), reason });
+  return unwrapData(response.data);
+}
+export async function getAdminRefundExceptions(params = {}) {
+  const response = await api.get("/refunds/admin/refunds/exceptions", { params });
+  return unwrapData(response.data);
+}
+export async function reconcileAdminRefund(refundId) {
+  const response = await api.post(`/refunds/admin/refunds/${encodeURIComponent(refundId)}/reconcile`);
+  return unwrapData(response.data);
+}
+
 export default api;
