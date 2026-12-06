@@ -10,6 +10,8 @@ import {
   updateAddress,
   deleteAddress,
   logoutCustomer,
+  updateCustomerProfile,
+  changeCustomerPassword,
 } from "@/lib/api";
 
 const emptyAddress = {
@@ -51,7 +53,7 @@ export default function AccountPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState(null);
-  const [form, setForm] = useState(emptyAddress);
+  const [form, setForm] = useState(emptyAddress);\n  const [profileForm,setProfileForm]=useState({first_name:"",last_name:"",phone:""});\n  const [profileSaving,setProfileSaving]=useState(false);\n  const [profileMessage,setProfileMessage]=useState("");\n  const [profileError,setProfileError]=useState("");\n  const [passwordForm,setPasswordForm]=useState({current_password:"",new_password:"",confirm_password:""});\n  const [passwordSaving,setPasswordSaving]=useState(false);\n  const [passwordError,setPasswordError]=useState("");
 
   const loadAddresses = useCallback(async () => {
     setAddressError("");
@@ -148,6 +150,23 @@ export default function AccountPage() {
     }
   }
 
+
+  async function saveProfile(event){
+    event.preventDefault();setProfileSaving(true);setProfileError("");setProfileMessage("");
+    try{const updated=await updateCustomerProfile({first_name:profileForm.first_name.trim(),last_name:profileForm.last_name.trim(),phone:profileForm.phone.trim()||null});setUser(updated);setProfileMessage("Your profile has been updated.");}
+    catch(error){setProfileError(error.response?.data?.message||"Unable to update your profile.");}
+    finally{setProfileSaving(false);}
+  }
+
+  async function savePassword(event){
+    event.preventDefault();setPasswordError("");
+    if(passwordForm.new_password!==passwordForm.confirm_password){setPasswordError("Your new passwords do not match.");return;}
+    if(passwordForm.new_password.length<10){setPasswordError("Your new password must contain at least 10 characters.");return;}
+    setPasswordSaving(true);
+    try{await changeCustomerPassword(passwordForm.current_password,passwordForm.new_password);router.replace("/login?reason=password-changed");}
+    catch(error){setPasswordError(error.response?.data?.message||"Unable to change your password.");setPasswordSaving(false);}
+  }
+
   async function logout() {
     setBusy(true);
     try {
@@ -175,6 +194,30 @@ export default function AccountPage() {
           <div><span>EMAIL ADDRESS</span><strong>{user?.email || "—"}</strong></div>
           <div><span>ACCOUNT TYPE</span><strong>{user?.role || "CUSTOMER"}</strong></div>
         </div>
+
+        <section className="account-security-grid">
+          <form className="account-address-form account-profile-edit" onSubmit={saveProfile}>
+            <div className="account-section-heading"><div><p className="eyebrow">PERSONAL DETAILS</p><h2>Edit profile</h2></div></div>
+            <div className="account-form-grid">
+              <label>First name<input value={profileForm.first_name} onChange={e=>setProfileForm({...profileForm,first_name:e.target.value})} minLength={2} maxLength={100} required/></label>
+              <label>Last name<input value={profileForm.last_name} onChange={e=>setProfileForm({...profileForm,last_name:e.target.value})} minLength={2} maxLength={100} required/></label>
+              <label>Phone number<input type="tel" value={profileForm.phone} onChange={e=>setProfileForm({...profileForm,phone:e.target.value})} maxLength={30}/></label>
+            </div>
+            {profileError&&<p className="auth-alert error">{profileError}</p>}{profileMessage&&<p className="account-notice" role="status">{profileMessage}</p>}
+            <button className="account-save-button" disabled={profileSaving}>{profileSaving?"SAVING…":"SAVE PROFILE"}</button>
+          </form>
+          <form className="account-address-form account-profile-edit" onSubmit={savePassword}>
+            <div className="account-section-heading"><div><p className="eyebrow">ACCOUNT SECURITY</p><h2>Change password</h2></div></div>
+            <div className="account-form-grid">
+              <label className="account-form-wide">Current password<input type="password" autoComplete="current-password" value={passwordForm.current_password} onChange={e=>setPasswordForm({...passwordForm,current_password:e.target.value})} required/></label>
+              <label>New password<input type="password" minLength={10} maxLength={128} autoComplete="new-password" value={passwordForm.new_password} onChange={e=>setPasswordForm({...passwordForm,new_password:e.target.value})} required/></label>
+              <label>Confirm new password<input type="password" minLength={10} maxLength={128} autoComplete="new-password" value={passwordForm.confirm_password} onChange={e=>setPasswordForm({...passwordForm,confirm_password:e.target.value})} required/></label>
+            </div>
+            {passwordError&&<p className="auth-alert error">{passwordError}</p>}
+            <p className="account-muted">Changing your password signs out all active sessions, including this one.</p>
+            <button className="account-save-button" disabled={passwordSaving}>{passwordSaving?"UPDATING…":"CHANGE PASSWORD"}</button>
+          </form>
+        </section>
 
         <section className="account-address-section">
           <div className="account-section-heading">
