@@ -2,13 +2,18 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, ArrowUpDown, RefreshCw } from "lucide-react";
 import { getCategories, getProducts, getProductImage, getStartingVariant, formatMoney } from "@/lib/api";
 
-export default function ShopPage() {
+function ShopContent() {
+  const searchParams = useSearchParams();
+  const categoryFromUrl = searchParams.get("category")?.toLowerCase() || "all";
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState(null);
+  const activeCategory = selectedCategory ?? categoryFromUrl;
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("newest");
   const [loading, setLoading] = useState(true);
@@ -39,9 +44,6 @@ export default function ShopPage() {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const initialCategory = params.get("category");
-    if (initialCategory) setSelectedCategory(initialCategory.toLowerCase());
     loadShop();
   }, [loadShop]);
 
@@ -64,7 +66,7 @@ export default function ShopPage() {
 
   const filteredProducts = useMemo(() => {
     let result = products.filter((product) => {
-      if (selectedCategory === "all") return true;
+      if (activeCategory === "all") return true;
 
       const categorySlug = product.category?.slug?.toLowerCase();
       const collection = product.collection_type?.toLowerCase();
@@ -103,7 +105,7 @@ export default function ShopPage() {
     }
 
     return result;
-  }, [products, selectedCategory, search, sort]);
+  }, [products, activeCategory, search, sort]);
 
   return (
     <main className="shop-page">
@@ -153,11 +155,11 @@ export default function ShopPage() {
         <div className="shop-layout">
           <aside className="shop-sidebar">
             <h3><SlidersHorizontal size={16} /> CATEGORIES</h3>
-            <button className={selectedCategory === "all" ? "category-active" : ""} onClick={() => setSelectedCategory("all")}>All products</button>
+            <button className={activeCategory === "all" ? "category-active" : ""} onClick={() => setSelectedCategory("all")}>All products</button>
             {categoryOptions.map((category) => (
               <button
                 key={category.slug}
-                className={selectedCategory === category.slug ? "category-active" : ""}
+                className={activeCategory === category.slug ? "category-active" : ""}
                 onClick={() => setSelectedCategory(category.slug)}
               >
                 {category.name}
@@ -222,5 +224,14 @@ export default function ShopPage() {
 
       <footer className="shop-footer">© {new Date().getFullYear()} OfficialBamClothings. All rights reserved.</footer>
     </main>
+  );
+}
+
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<main className="shop-page"><div className="product-message"><p>Preparing the collection...</p></div></main>}>
+      <ShopContent />
+    </Suspense>
   );
 }
