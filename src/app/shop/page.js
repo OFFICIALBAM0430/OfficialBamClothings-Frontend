@@ -1,11 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, Suspense } from "react";
 import Link from "next/link";
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, ArrowUpDown, RefreshCw } from "lucide-react";
 import { getCategories, getProducts, getProductImage, getStartingVariant, formatMoney } from "@/lib/api";
+
+async function fetchShopData() {
+  const productResult = await getProducts();
+  let categories = [];
+
+  try {
+    categories = await getCategories();
+  } catch {
+    categories = [];
+  }
+
+  return { products: productResult.products, categories };
+}
 
 function ShopContent() {
   const searchParams = useSearchParams();
@@ -24,14 +36,9 @@ function ShopContent() {
     setError("");
 
     try {
-      const productResult = await getProducts();
-      setProducts(productResult.products);
-
-      try {
-        setCategories(await getCategories());
-      } catch {
-        setCategories([]);
-      }
+      const data = await fetchShopData();
+      setProducts(data.products);
+      setCategories(data.categories);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -44,8 +51,29 @@ function ShopContent() {
   }, []);
 
   useEffect(() => {
-    loadShop();
-  }, [loadShop]);
+    let cancelled = false;
+
+    fetchShopData()
+      .then((data) => {
+        if (cancelled) return;
+        setProducts(data.products);
+        setCategories(data.categories);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(
+          err.response?.data?.message ||
+          err.message ||
+          "We could not load the collection. Please try again."
+        );
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const categoryOptions = useMemo(() => {
     const combined = new Map();
@@ -226,7 +254,6 @@ function ShopContent() {
     </main>
   );
 }
-
 
 export default function ShopPage() {
   return (
