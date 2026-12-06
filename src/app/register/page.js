@@ -24,7 +24,8 @@ export default function RegisterPage() {
     try {
       await registerCustomer({ ...form, phone: form.phone.trim() || undefined });
       setSubmitted(true);
-      window.setTimeout(() => router.push("/login"), 3500);
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.setTimeout(() => router.push(next ? "/login?next=" + encodeURIComponent(next) : "/login"), 3500);
     } catch (err) {
       setError(err.response?.data?.message || err.message || "Registration could not be completed.");
     } finally {
@@ -45,7 +46,7 @@ export default function RegisterPage() {
         <button className="auth-submit" disabled={busy}>{busy ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}</button>
       </form>
       <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => router.replace("/account")} onError={setError} />
-    <p className="auth-switch">Already have an account? <Link href="/login">Sign in</Link></p>
+    <p className="auth-switch">Already have an account? <Link href={"/login" + (new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("next") ? "?next=" + encodeURIComponent(new URLSearchParams(window.location.search).get("next")) : "")}>Sign in</Link></p>
     </>}
     <Link href="/shop" className="auth-back">← BACK TO THE COLLECTION</Link>
   </section></main>;
