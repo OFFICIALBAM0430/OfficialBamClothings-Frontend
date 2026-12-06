@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { getCart, updateCartItem, removeCartItem, getGuestCart, updateGuestCartItem, removeGuestCartItem, mergeGuestCart, formatMoney, isCustomerSession } from "@/lib/api";
+import { getCart, updateCartItem, removeCartItem, getGuestCart, updateGuestCartItem, removeGuestCartItem, mergeGuestCart, formatMoney, isCustomerSession, isAdminSession } from "@/lib/api";
 
 export default function CartPage() {
   const [cart, setCart] = useState(null);
@@ -108,7 +108,7 @@ export default function CartPage() {
               <h2>Order Summary</h2>
               <div><span>Items ({cart.item_count})</span><strong>{formatMoney(cart.subtotal_minor, cart.currency_code || "NGN")}</strong></div>
               <p>Shipping and delivery options are calculated during checkout.</p>
-              <Link href={isCustomerSession() ? "/checkout" : "/login?next=/checkout"} className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
+              <Link href={isCustomerSession() ? "/checkout" : isAdminSession() ? "/admin" : "/login?next=/checkout"} className="cart-checkout-button">PROCEED TO CHECKOUT</Link>
               {!isCustomerSession() && <p className="cart-summary-link">Sign in or create an account to complete your purchase. Your shopping bag will be kept.</p>}
               <Link href="/shop" className="cart-summary-link">Continue shopping</Link>
             </aside>
