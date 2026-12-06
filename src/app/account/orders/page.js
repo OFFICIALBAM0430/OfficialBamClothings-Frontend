@@ -45,8 +45,13 @@ export default function CustomerOrdersPage() {
     let active = true;
     Promise.resolve().then(() => {
       if (!active) return;
-      if (!getCurrentUser()) {
+      const current = getCurrentUser();
+      if (!current || !sessionStorage.getItem("obc_access_token")) {
         router.replace("/login");
+        return;
+      }
+      if (String(current.role || "").toUpperCase() !== "CUSTOMER") {
+        router.replace("/admin");
         return;
       }
       setReady(true);
