@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getProductBySlug, getProductImage, getActiveVariants, formatMoney, addCartItem, addGuestCartItem, getWishlist, addWishlistProduct, removeWishlistProduct } from "@/lib/api";
+import { getProductBySlug, getProductImage, getActiveVariants, formatMoney, addCartItem, addGuestCartItem, getWishlist, addWishlistProduct, removeWishlistProduct, isCustomerSession } from "@/lib/api";
 
 export default function ProductDetailsPage() {
   const params = useParams();
@@ -58,7 +58,7 @@ export default function ProductDetailsPage() {
 
 
   async function toggleWishlist(){
-    if(typeof window==="undefined"||!sessionStorage.getItem("obc_access_token")){router.push("/login?next=/account/wishlist");return;}
+    if(typeof window==="undefined"||!isCustomerSession()){router.push(isCustomerSession()?"/account/wishlist":"/login?next=/account/wishlist");return;}
     if(!product?.id)return;setWishlistBusy(true);setCartMessage("");
     try{if(wishlisted){await removeWishlistProduct(product.id);setWishlisted(false);setCartMessage("Removed from your wishlist.");}else{await addWishlistProduct(product.id);setWishlisted(true);setCartMessage("Saved to your wishlist.");}}
     catch(err){setCartMessage(err.response?.data?.message||"Could not update your wishlist.");}
@@ -74,7 +74,7 @@ export default function ProductDetailsPage() {
     setAddingToCart(true);
     setCartMessage("");
     try {
-      if (sessionStorage.getItem("obc_access_token")) {
+      if (isCustomerSession()) {
         await addCartItem(selectedVariant.id, 1);
       } else {
         addGuestCartItem(product, selectedVariant, 1);
