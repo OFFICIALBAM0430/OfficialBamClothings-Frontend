@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getProducts, getProductImage, getActiveVariants, formatMoney, addCartItem } from "@/lib/api";
+import { getProductBySlug, getProductImage, getActiveVariants, formatMoney, addCartItem, getWishlist, addWishlistProduct, removeWishlistProduct } from "@/lib/api";
 
 export default function ProductDetailsPage() {
   const params = useParams();
@@ -16,6 +16,8 @@ export default function ProductDetailsPage() {
   const [error, setError] = useState("");
   const [addingToCart, setAddingToCart] = useState(false);
   const [cartMessage, setCartMessage] = useState("");
+  const [wishlisted,setWishlisted]=useState(false);
+  const [wishlistBusy,setWishlistBusy]=useState(false);
 
   useEffect(() => {
     let active = true;
@@ -56,6 +58,15 @@ export default function ProductDetailsPage() {
   const selectedVariant = variants.find((variant) => String(variant.id) === String(selectedVariantId)) || variants[0];
   const image = getProductImage(product);
 
+
+  async function toggleWishlist(){
+    if(typeof window==="undefined"||!sessionStorage.getItem("obc_access_token")){router.push("/login?next=/account/wishlist");return;}
+    if(!product?.id)return;setWishlistBusy(true);setCartMessage("");
+    try{if(wishlisted){await removeWishlistProduct(product.id);setWishlisted(false);setCartMessage("Removed from your wishlist.");}else{await addWishlistProduct(product.id);setWishlisted(true);setCartMessage("Saved to your wishlist.");}}
+    catch(err){setCartMessage(err.response?.data?.message||"Could not update your wishlist.");}
+    finally{setWishlistBusy(false);}
+  }
+
   async function handleAddToCart() {
     if (!selectedVariant?.id) {
       setCartMessage("Please choose an available option first.");
@@ -82,7 +93,7 @@ export default function ProductDetailsPage() {
       <header className="shop-topbar">
         <Link href="/" className="shop-brand">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></Link>
         <nav className="shop-nav" aria-label="Product navigation"><Link href="/">HOME</Link><Link href="/shop" className="active">SHOP</Link></nav>
-        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/cart">SHOPPING BAG</Link></div>
+        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/account/wishlist">WISHLIST</Link><Link href="/cart">SHOPPING BAG</Link></div>
       </header>
 
       <section className="product-detail">
@@ -132,6 +143,7 @@ export default function ProductDetailsPage() {
                 </>
               )}
 
+              <button type="button" className="wishlist-toggle-button" onClick={toggleWishlist} disabled={wishlistBusy}>{wishlistBusy?"SAVING…":wishlisted?"♥ SAVED TO WISHLIST":"♡ SAVE TO WISHLIST"}</button>
               <button type="button" className="add-to-cart-button" onClick={handleAddToCart} disabled={addingToCart || !selectedVariant}>
                 {addingToCart ? "ADDING..." : "ADD TO SHOPPING BAG"}
               </button>
