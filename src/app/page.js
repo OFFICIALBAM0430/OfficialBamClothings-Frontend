@@ -170,9 +170,9 @@ export default function Home() {
           </div>
           <div className="footer-column">
             <h4>INFORMATION</h4>
-            <a href="#our-story">Our story</a>
-            <a href="mailto:hello@officialbamclothings.com">Contact</a>
-            <Link href="/shop">Shipping information</Link>
+            <Link href="/about">Our story</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/shipping">Shipping information</Link><Link href="/faq">FAQs</Link><Link href="/returns">Returns & refunds</Link><Link href="/privacy">Privacy notice</Link><Link href="/terms">Terms of service</Link>
           </div>
           <div className="footer-column">
             <h4>FOLLOW US</h4>
