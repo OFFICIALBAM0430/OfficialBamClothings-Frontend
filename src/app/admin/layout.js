@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Users, Package, Tags, Store, LogOut, Boxes, ShoppingBag, Truck, Gift, UsersRound, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, Users, Package, Tags, Store, LogOut, Boxes, ShoppingBag, Truck, Gift, UsersRound, ShieldCheck, RotateCcw } from "lucide-react";
 import { getCurrentUser, logoutCustomer } from "@/lib/api";
 
 const nav = [
@@ -16,6 +16,7 @@ const nav = [
   { href: "/admin/coupons", label: "Coupons", icon: Gift },
   { href: "/admin/suppliers", label: "Suppliers", icon: UsersRound },
   { href: "/admin/security", label: "Security", icon: ShieldCheck },
+  { href: "/admin/refunds", label: "Refunds", icon: RotateCcw },
   { href: "/admin/users", label: "Customers", icon: Users },
 ];
 
