@@ -230,6 +230,16 @@ export async function createAddress(payload) {
   return unwrapData(response.data);
 }
 
+export async function updateAddress(addressId, payload) {
+  const response = await api.patch(`/addresses/${addressId}`, payload);
+  return unwrapData(response.data);
+}
+
+export async function deleteAddress(addressId) {
+  const response = await api.delete(`/addresses/${addressId}`);
+  return unwrapData(response.data);
+}
+
 export async function getShippingQuotes(shippingAddressId) {
   const response = await api.post("/shipping/quotes", { shipping_address_id: shippingAddressId });
   return unwrapData(response.data);
