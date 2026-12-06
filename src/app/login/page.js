@@ -58,7 +58,11 @@ export default function LoginPage() {
       {error && <p className="auth-alert error">{error}</p>}
       <button className="auth-submit" disabled={busy}>{busy ? "SIGNING IN..." : "SIGN IN"}</button>
     </form>
-    <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => router.replace("/account")} onError={setError} />
+    <div className="auth-divider"><span>OR</span></div><GoogleSignInButton onSuccess={() => {
+      const requested = new URLSearchParams(window.location.search).get("next");
+      const safeNext = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : "/account";
+      router.replace(safeNext);
+    }} onError={setError} />
     <button type="button" className="auth-resend-button" onClick={resendVerification} disabled={resending}>{resending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}</button>
     {resendMessage && <p className="auth-resend-message" role="status">{resendMessage}</p>}
     <p className="auth-switch">New to OfficialBam? <Link href={"/register" + (new URLSearchParams(typeof window !== "undefined" ? window.location.search : "").get("next") ? "?next=" + encodeURIComponent(new URLSearchParams(window.location.search).get("next")) : "")}>Create an account</Link></p>
