@@ -366,6 +366,11 @@ export async function getCustomerOrder(orderId) {
   return unwrapData(response.data);
 }
 
+export async function downloadCustomerReceipt(orderId) {
+  const response = await api.get(`/orders/${encodeURIComponent(orderId)}/receipt`, { responseType: "blob" });
+  return response.data;
+}
+
 export async function initializePayment(orderId) {
   const response = await api.post("/payments/initialize", { order_id: orderId });
   return unwrapData(response.data);
@@ -461,6 +466,11 @@ export async function getAdminOrders(params = {}) {
 
 export async function getAdminOrder(orderId) {
   const response = await api.get(`/orders/admin/${encodeURIComponent(orderId)}`);
+  return unwrapData(response.data);
+}
+
+export async function markAdminOrderProcessing(orderId) {
+  const response = await api.patch(`/orders/admin/${encodeURIComponent(orderId)}/processing`);
   return unwrapData(response.data);
 }
 
