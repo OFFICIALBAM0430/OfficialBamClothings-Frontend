@@ -18,8 +18,8 @@ function unwrapData(payload) {
   return payload.data;
 }
 
-export async function getProducts() {
-  const response = await api.get("/catalogue/products");
+export async function getProducts(params = {}) {
+  const response = await api.get("/catalogue/products", { params });
   const data = unwrapData(response.data);
 
   if (!Array.isArray(data)) {
