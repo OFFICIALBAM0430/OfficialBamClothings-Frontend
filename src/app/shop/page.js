@@ -129,6 +129,7 @@ function ShopContent() {
           <aside className="shop-sidebar">
             <h3><SlidersHorizontal size={16} /> CATEGORIES</h3>
             <button className={activeCategory === "all" ? "category-active" : ""} onClick={() => setSelectedCategory("all")}>All products</button>
+            {["MEN","WOMEN","ACCESSORIES"].map((collection) => <button key={collection} className={activeCategory === collection.toLowerCase() ? "category-active" : ""} onClick={() => setSelectedCategory(collection.toLowerCase())}>{collection[0] + collection.slice(1).toLowerCase()}</button>)}
             {categoryOptions.map((category) => (
               <button
                 key={category.slug}
