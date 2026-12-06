@@ -40,6 +40,7 @@ export default function CustomerOrderDetailPage() {
   const [error, setError] = useState("");
   const [paymentError, setPaymentError] = useState("");
   const [paymentBusy, setPaymentBusy] = useState(false);
+  const [reservationActive, setReservationActive] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -53,7 +54,10 @@ export default function CustomerOrderDetailPage() {
       if (!orderId) return;
       try {
         const data = await getCustomerOrder(orderId);
-        if (active) setOrder(data);
+        if (active) {
+          setOrder(data);
+          setReservationActive(Boolean(data.reservation_expires_at && new Date(data.reservation_expires_at).getTime() > Date.now()));
+        }
       } catch (err) {
         if (active) setError(err.response?.data?.message || err.message || "Unable to load this order.");
       } finally {
@@ -76,9 +80,6 @@ export default function CustomerOrderDetailPage() {
       setPaymentBusy(false);
     }
   }
-
-  const reservationActive = order?.reservation_expires_at &&
-    new Date(order.reservation_expires_at).getTime() > Date.now();
 
   if (!ready) return <main className="auth-page"><section className="auth-card"><p>Loading order...</p></section></main>;
 
