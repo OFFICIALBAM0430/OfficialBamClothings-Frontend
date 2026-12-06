@@ -58,7 +58,7 @@ export default function ProductDetailsPage() {
 
 
   async function toggleWishlist(){
-    if(typeof window==="undefined"||!isCustomerSession()){router.push(isCustomerSession()?"/account/wishlist":"/login?next=/account/wishlist");return;}
+    if(typeof window==="undefined"||!isCustomerSession()){router.push(sessionStorage.getItem("obc_access_token")?"/admin":"/login?next=/account/wishlist");return;}
     if(!product?.id)return;setWishlistBusy(true);setCartMessage("");
     try{if(wishlisted){await removeWishlistProduct(product.id);setWishlisted(false);setCartMessage("Removed from your wishlist.");}else{await addWishlistProduct(product.id);setWishlisted(true);setCartMessage("Saved to your wishlist.");}}
     catch(err){setCartMessage(err.response?.data?.message||"Could not update your wishlist.");}
