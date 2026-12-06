@@ -398,6 +398,11 @@ export async function createAdminVariant(productId, payload) {
   return unwrapData(response.data);
 }
 
+export async function updateAdminVariant(variantId, payload) {
+  const response = await api.patch(`/catalogue/admin/variants/${encodeURIComponent(variantId)}`, payload);
+  return unwrapData(response.data);
+}
+
 export async function createAdminCategory(payload) {
   const response = await api.post("/catalogue/admin/categories", payload);
   return unwrapData(response.data);
