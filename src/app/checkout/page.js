@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createAddress, createOrder, getAddresses, getShippingQuotes, initializePayment, formatMoney } from "@/lib/api";
+import { createAddress, createOrder, getAddresses, getShippingQuotes, initializePayment, formatMoney, validateCoupon } from "@/lib/api";
 
 const emptyAddress = {
   address_type: "SHIPPING",
@@ -30,6 +30,11 @@ export default function CheckoutPage() {
   const [savingAddress, setSavingAddress] = useState(false);
   const [gettingQuotes, setGettingQuotes] = useState(false);
   const [paying, setPaying] = useState(false);
+  const [couponCode,setCouponCode]=useState("");
+  const [coupon,setCoupon]=useState(null);
+  const [couponBusy,setCouponBusy]=useState(false);
+  const [couponError,setCouponError]=useState("");
+  const [couponMessage,setCouponMessage]=useState("");
   const [error, setError] = useState("");
   const idempotencyKeyRef = useRef("");
 
@@ -109,6 +114,16 @@ export default function CheckoutPage() {
     }
   }
 
+
+  async function applyCoupon(event){
+    event.preventDefault();setCouponBusy(true);setCouponError("");setCouponMessage("");setCoupon(null);
+    try{const result=await validateCoupon(couponCode.trim());setCoupon(result);setCouponMessage(`Coupon ${result.code} applied. You save ${formatMoney(result.discount_minor,result.currency_code)}.`);}
+    catch(err){setCouponError(err.response?.data?.message||"This coupon could not be applied.");}
+    finally{setCouponBusy(false);}
+  }
+
+  function clearCoupon(){setCoupon(null);setCouponCode("");setCouponError("");setCouponMessage("");}
+
   async function proceedToPayment() {
     if (!selectedQuoteId) {
       setError("Choose a shipping service before continuing.");
@@ -120,7 +135,7 @@ export default function CheckoutPage() {
       if (!idempotencyKeyRef.current) {
         idempotencyKeyRef.current = window.crypto?.randomUUID?.() || `obc-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       }
-      const orderData = await createOrder(selectedQuoteId, null, idempotencyKeyRef.current);
+      const orderData = await createOrder(selectedQuoteId, null, idempotencyKeyRef.current, coupon?.code || null);
       const order = orderData.order || orderData;
       const payment = await initializePayment(order.id);
       idempotencyKeyRef.current = "";
@@ -196,6 +211,8 @@ export default function CheckoutPage() {
             </div>
             <aside className="checkout-summary">
               <h2>Payment</h2>
+              <form className="checkout-coupon-form" onSubmit={applyCoupon}><label htmlFor="checkout-coupon">PROMOTION CODE</label><div><input id="checkout-coupon" value={couponCode} onChange={e=>setCouponCode(e.target.value.toUpperCase())} placeholder="Enter code" disabled={couponBusy||Boolean(coupon)}/>{coupon?<button type="button" onClick={clearCoupon}>REMOVE</button>:<button type="submit" disabled={couponBusy||!couponCode.trim()}>{couponBusy?"CHECKING…":"APPLY"}</button>}</div>{couponError&&<p className="checkout-error">{couponError}</p>}{couponMessage&&<p className="account-notice">{couponMessage}</p>}</form>
+              {coupon&&<div className="checkout-coupon-summary"><span>Discount ({coupon.code})</span><strong>−{formatMoney(coupon.discount_minor,coupon.currency_code)}</strong></div>}
               <p>Your order will be created and stock reserved before Paystack payment begins.</p>
               <p>Shipping quote is valid for 20 minutes. Stock reservation lasts for a limited period after order creation.</p>
               <button type="button" className="cart-checkout-button" disabled={!selectedQuoteId || paying} onClick={proceedToPayment}>{paying ? "REDIRECTING TO PAYSTACK..." : "CONTINUE TO PAYMENT"}</button>
