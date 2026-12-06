@@ -21,7 +21,7 @@ export default function AdminUsersPage() {
     finally{setLoading(false);}
   },[search,status]);
 
-  useEffect(()=>{load(1);},[load]);
+  useEffect(()=>{Promise.resolve().then(()=>load(1));},[load]);
 
   async function changeStatus(user,nextStatus){
     if(!window.confirm(`Change ${user.first_name} ${user.last_name} to ${nextStatus}?`))return;
