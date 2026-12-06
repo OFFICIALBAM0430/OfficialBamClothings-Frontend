@@ -68,7 +68,7 @@ export default function CartPage() {
       <header className="shop-topbar">
         <Link href="/" className="shop-brand">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></Link>
         <nav className="shop-nav" aria-label="Shopping bag navigation"><Link href="/shop">CONTINUE SHOPPING</Link></nav>
-        <Link href="/account" className="shop-home-link">MY ACCOUNT</Link>
+        <div className="shop-header-links"><Link href="/account">MY ACCOUNT</Link><Link href="/cart" aria-current="page">SHOPPING BAG</Link></div>
       </header>
       <section className="cart-page">
         <p className="eyebrow">YOUR SELECTION</p>
