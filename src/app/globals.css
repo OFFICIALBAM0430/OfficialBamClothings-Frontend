@@ -418,3 +418,52 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .auth-resend-button { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 1px solid #dedede; background: #fff; color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
 .auth-resend-button:disabled { opacity: .55; cursor: wait; }
 .auth-resend-message { color: #687385; font-size: 10px; line-height: 1.6; text-align: center; }
+
+
+/* Customer account and address book */
+.account-page { min-height: 100vh; background: #fff; }
+.account-signout { border: 1px solid #ddd; background: white; color: var(--navy); padding: 11px 16px; font-size: 9px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+.account-signout:disabled { opacity: .55; }
+.account-content { max-width: 1120px; margin: auto; padding: 65px 6% 85px; }
+.account-content > .eyebrow, .account-section-heading .eyebrow { color: var(--gold); }
+.account-content > h1 { color: var(--navy); font: 400 clamp(38px,5vw,54px) Georgia,serif; margin: 12px 0; }
+.account-intro, .account-muted { color: #777; font-size: 12px; line-height: 1.7; }
+.account-profile-card { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; padding: 25px; margin: 32px 0 55px; background: var(--cream); }
+.account-profile-card div { display: grid; gap: 9px; min-width: 0; }
+.account-profile-card span { color: #8a9099; font-size: 8px; letter-spacing: 1.4px; }
+.account-profile-card strong { color: var(--navy); font-size: 12px; overflow-wrap: anywhere; }
+.account-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.account-section-heading h2 { color: var(--navy); font: 400 30px Georgia,serif; margin: 6px 0 0; }
+.account-add-button, .account-save-button { border: 0; background: var(--navy); color: white; padding: 15px 19px; font-size: 9px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+.account-address-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.account-address-card { border: 1px solid #e7e7e7; padding: 20px; }
+.account-address-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.account-address-title strong { color: var(--navy); font-size: 12px; }
+.account-address-title span { color: #7a6847; background: #f4efe5; padding: 5px 7px; font-size: 8px; letter-spacing: 1px; }
+.account-address-card p { color: #626b77; font-size: 11px; line-height: 1.7; margin: 10px 0 0; }
+.account-address-card small { display: block; color: #777; font-size: 10px; margin-top: 8px; }
+.account-address-actions { display: flex; gap: 18px; margin-top: 18px; }
+.account-address-actions button, .account-cancel-button { border: 0; background: transparent; color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-decoration: underline; cursor: pointer; }
+.account-address-actions button:last-child { color: #a13b3b; }
+.account-empty-address { background: var(--cream); text-align: center; padding: 28px; color: #777; font-size: 11px; }
+.account-empty-address button { border: 0; background: var(--navy); color: white; padding: 13px 17px; font-size: 9px; letter-spacing: 1px; cursor: pointer; }
+.account-notice { background: #eff8f1; color: #21633c; padding: 12px 15px; font-size: 11px; }
+.account-address-form { border: 1px solid #e5e5e5; padding: 25px; margin-top: 25px; }
+.account-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.account-form-grid label { display: grid; gap: 7px; color: #555; font-size: 10px; }
+.account-form-grid .account-form-wide { grid-column: 1 / -1; }
+.account-form-grid input, .account-form-grid select, .account-form-grid textarea { width: 100%; min-height: 43px; padding: 11px; border: 1px solid #ddd; background: white; color: var(--navy); font: inherit; font-size: 12px; }
+.account-default-check { display: flex; align-items: center; gap: 9px; color: #555; font-size: 10px; margin: 18px 0; }
+.account-default-check input { accent-color: var(--navy); }
+.account-save-button { min-width: 180px; }
+.account-bottom-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 55px; }
+.account-bottom-links a { color: var(--navy); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 650px) {
+ .account-content { padding: 42px 5% 65px; }
+ .account-profile-card { grid-template-columns: 1fr; gap: 17px; padding: 20px; }
+ .account-address-grid, .account-form-grid { grid-template-columns: 1fr; }
+ .account-form-grid .account-form-wide { grid-column: auto; }
+ .account-section-heading { align-items: flex-start; flex-direction: column; }
+ .account-add-button { width: 100%; }
+ .account-address-form { padding: 18px; }
+}
