@@ -71,7 +71,7 @@ function ShopContent() {
       const categorySlug = product.category?.slug?.toLowerCase();
       const collection = product.collection_type?.toLowerCase();
 
-      return categorySlug === selectedCategory || collection === selectedCategory;
+      return categorySlug === activeCategory || collection === activeCategory;
     });
 
     const query = search.trim().toLowerCase();
