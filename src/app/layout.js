@@ -1,4 +1,5 @@
 import "./globals.css";
+import OfficialBamAIChat from "@/components/OfficialBamAIChat";
 
 export const metadata = {
   title: {
@@ -17,7 +18,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<OfficialBamAIChat /></body>
     </html>
   );
 }
