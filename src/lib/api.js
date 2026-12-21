@@ -626,3 +626,9 @@ export async function receiveAdminStock(payload) {
 }
 
 export default api;
+
+
+export async function sendAiAssistantMessage(messages) {
+  const response = await api.post("/ai-assistant/chat", { messages });
+  return unwrapData(response.data)?.reply || "I couldn't prepare a reply. Please try again.";
+}
