@@ -8,6 +8,12 @@ export const metadata = {
   },
   description:
     "Discover contemporary fashion, timeless style and carefully selected collections for men, women and accessories at OfficialBamClothings.",
+  icons: {
+    icon: [{ url: "/IMG_20261227_144804_269.png", type: "image/png" }],
+    shortcut: ["/IMG_20261227_144804_269.png"],
+    apple: [{ url: "/IMG_20261227_144804_269.png", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: "OfficialBamClothings",
     description: "Personal style. Timeless expression.",
