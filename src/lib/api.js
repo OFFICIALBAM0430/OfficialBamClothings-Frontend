@@ -185,7 +185,7 @@ api.interceptors.response.use(
       return api(original);
     } catch (refreshError) {
       if (typeof window !== "undefined") {
-        window.location.assign("/login?reason=session-expired");
+        window.location.replace("/login?reason=session-expired");
       }
       return Promise.reject(refreshError);
     }
