@@ -50,7 +50,7 @@ export default function LoginPage() {
   }
 
   return <main className="auth-page"><section className="auth-card">
-    <Link href="/" className="brand-lockup auth-brand-lockup" aria-label="Official BamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span>Official BamClothings</span></Link>
+    <Link href="/" className="auth-logo brand-with-icon" aria-label="OfficialBamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
     <p className="auth-eyebrow">WELCOME BACK</p><h1>Sign in.</h1><p className="auth-description">Access your account and continue exploring the collection.</p>
     <form onSubmit={submit}>
       <label>Email address<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" required /></label>
