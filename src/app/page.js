@@ -51,9 +51,9 @@ export default function Home() {
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <Link href="/" className="brand-logo" aria-label="OfficialBamClothings home">
-          OFFICIAL<span>BAM</span>
-          <small>CLOTHINGS</small>
+        <Link href="/" className="brand-lockup" aria-label="Official BamClothings home">
+          <img src="/IMG_20261227_144804_269.png" alt="" />
+          <span>Official BamClothings</span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -154,8 +154,9 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand">
-            <Link href="/" className="brand-logo footer-logo">
-              OFFICIAL<span>BAM</span><small>CLOTHINGS</small>
+            <Link href="/" className="brand-lockup footer-brand-lockup">
+              <img src="/IMG_20261227_144804_269.png" alt="" />
+              <span>Official BamClothings</span>
             </Link>
             <p>Personal style. Timeless expression.</p>
           </div>
