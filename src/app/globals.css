@@ -686,12 +686,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(max-width:600px){.obc-ai-launcher{right:15px;bottom:16px;min-height:50px;padding:0 16px}.obc-ai-launcher.is-open{width:50px}.obc-ai-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 95px));min-height:340px}.obc-ai-message{font-size:11px}}
 
 
-/* Approved OfficialBamClothings brand lockup */
-.brand-lockup{display:inline-flex;align-items:center;gap:11px;min-width:0;color:var(--navy);text-decoration:none;font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-weight:600;letter-spacing:.1px;white-space:nowrap}
-.brand-lockup img{display:block;width:58px;height:52px;object-fit:contain;flex:0 0 auto}
-.brand-lockup span{display:block}
-.footer-brand-lockup{color:#fff;font-size:19px}
-.shop-brand-lockup{font-size:20px}
-.info-brand-lockup{font-size:20px}
-.auth-brand-lockup{justify-content:center;margin:0 auto 42px;font-size:22px}
-@media(max-width:700px){.brand-lockup{gap:7px;font-size:clamp(13px,3.5vw,18px)}.brand-lockup img{width:46px;height:44px}.shop-brand-lockup,.info-brand-lockup{font-size:16px}.auth-brand-lockup{font-size:20px}.footer-brand-lockup{font-size:17px}}
+
+/* Pair the approved original PNG with the existing OfficialBam wordmark. */
+.brand-with-icon{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:10px;text-decoration:none}
+.brand-with-icon>img{display:block;width:54px;height:52px;object-fit:contain;flex:0 0 auto}
+.brand-wordmark{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.brand-wordmark>span{color:var(--gold)}
+.brand-wordmark small{font-family:Arial,sans-serif;font-size:8px;font-weight:400;letter-spacing:5px;text-align:center;margin-top:6px}
+.footer-logo.brand-with-icon{color:#fff}
+.info-brand.brand-with-icon{display:inline-flex;flex-direction:row;align-items:center;gap:10px}
+.info-brand .brand-wordmark{font-size:inherit;letter-spacing:inherit}
+.info-brand .brand-wordmark>span{color:#b99a65}
+.auth-logo.brand-with-icon{align-items:center}
+.auth-logo.brand-with-icon .brand-wordmark{align-items:center}
+@media(max-width:700px){.brand-with-icon{gap:7px}.brand-with-icon>img{width:44px;height:44px}.brand-logo.brand-with-icon{font-size:18px}.shop-brand.brand-with-icon{font-size:17px}.info-brand.brand-with-icon{font-size:17px}}
