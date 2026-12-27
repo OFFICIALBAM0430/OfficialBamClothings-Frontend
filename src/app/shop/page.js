@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, ArrowUpDown, RefreshCw } from "lucide-react";
 import { getCategories, getProducts, getProductImage, getStartingVariant, formatMoney } from "@/lib/api";
@@ -83,7 +84,7 @@ function ShopContent() {
   return (
     <main className="shop-page">
       <header className="shop-topbar">
-        <Link href="/" className="shop-brand brand-with-icon" aria-label="OfficialBamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
+        <Link href="/" className="shop-brand brand-with-icon" aria-label="OfficialBamClothings home"><Image src="/IMG_20261227_144804_269.png" alt="" width={48} height={48} unoptimized /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
         <nav className="shop-nav" aria-label="Shop navigation">
           <Link href="/">HOME</Link>
           <Link href="/shop" className="active">SHOP</Link>
