@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerCustomer } from "@/lib/api";
@@ -35,7 +36,7 @@ export default function RegisterPage() {
   }
 
   return <main className="auth-page"><section className="auth-card">
-    <Link href="/" className="auth-logo brand-with-icon" aria-label="OfficialBamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
+    <Link href="/" className="auth-logo brand-with-icon" aria-label="OfficialBamClothings home"><Image src="/IMG_20261227_144804_269.png" alt="" width={48} height={48} unoptimized /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
     {submitted ? <><p className="auth-eyebrow">WELCOME TO THE HOUSE</p><h1>One step to go.</h1><p className="auth-description">Your account has been created. Check your inbox for the verification email, then follow its link to activate your account.</p><p className="auth-alert success">Verification email sent to {form.email}.</p><Link className="auth-submit auth-submit-link" href="/login">CONTINUE TO SIGN IN</Link></> : <>
       <p className="auth-eyebrow">CREATE YOUR ACCOUNT</p><h1>Join OfficialBam.</h1><p className="auth-description">Create an account for a more personal shopping experience.</p>
       <form onSubmit={submit}>
