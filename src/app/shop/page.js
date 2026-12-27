@@ -83,7 +83,7 @@ function ShopContent() {
   return (
     <main className="shop-page">
       <header className="shop-topbar">
-        <Link href="/" className="shop-brand">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></Link>
+        <Link href="/" className="brand-lockup shop-brand-lockup" aria-label="Official BamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span>Official BamClothings</span></Link>
         <nav className="shop-nav" aria-label="Shop navigation">
           <Link href="/">HOME</Link>
           <Link href="/shop" className="active">SHOP</Link>
