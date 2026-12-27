@@ -35,7 +35,7 @@ export default function RegisterPage() {
   }
 
   return <main className="auth-page"><section className="auth-card">
-    <Link href="/" className="auth-logo">OFFICIALBAM <span>CLOTHINGS</span><small>EST. 2026</small></Link>
+    <Link href="/" className="brand-lockup auth-brand-lockup" aria-label="Official BamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span>Official BamClothings</span></Link>
     {submitted ? <><p className="auth-eyebrow">WELCOME TO THE HOUSE</p><h1>One step to go.</h1><p className="auth-description">Your account has been created. Check your inbox for the verification email, then follow its link to activate your account.</p><p className="auth-alert success">Verification email sent to {form.email}.</p><Link className="auth-submit auth-submit-link" href="/login">CONTINUE TO SIGN IN</Link></> : <>
       <p className="auth-eyebrow">CREATE YOUR ACCOUNT</p><h1>Join OfficialBam.</h1><p className="auth-description">Create an account for a more personal shopping experience.</p>
       <form onSubmit={submit}>
