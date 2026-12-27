@@ -10,25 +10,27 @@ export default function CartPage() {
   const [busyItem, setBusyItem] = useState("");
   const [error, setError] = useState("");
 
-  const loadCart = useCallback(async () => {
-    setError("");
+  const loadCart = useCallback(async (isActive = () => true) => {
+    if (isActive()) { setLoading(true); setError(""); }
     try {
       if (isCustomerSession()) {
         await mergeGuestCart();
         const data = await getCart();
-        setCart(data);
+        if (isActive()) setCart(data);
       } else {
-        setCart(getGuestCart());
+        if (isActive()) setCart(getGuestCart());
       }
     } catch (err) {
-      setError(err.response?.data?.message || err.message || "Unable to load your shopping bag.");
+      if (isActive()) setError(err.response?.data?.message || err.message || "Unable to load your shopping bag.");
     } finally {
-      setLoading(false);
+      if (isActive()) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadCart();
+    let active = true;
+    Promise.resolve().then(() => { if (active) loadCart(() => active); });
+    return () => { active = false; };
   }, [loadCart]);
 
   async function changeQuantity(item, quantity) {
