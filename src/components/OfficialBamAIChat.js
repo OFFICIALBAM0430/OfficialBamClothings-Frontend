@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { MessageCircle, X, Send, Sparkles, LoaderCircle } from "lucide-react";
+import { MessageCircle, X, Send, LoaderCircle } from "lucide-react";
 import { sendAiAssistantMessage } from "@/lib/api";
 
 const welcome = {
@@ -67,7 +67,7 @@ export default function OfficialBamAIChat() {
       {open && (
         <section className="obc-ai-panel" aria-label="OfficialBam AI Assistant">
           <header className="obc-ai-header">
-            <div className="obc-ai-avatar"><Sparkles size={18} /></div>
+            <div className="obc-ai-avatar"><img src="/IMG_20261227_144804_269.png" alt="OfficialBamClothings" /></div>
             <div className="obc-ai-heading">
               <strong>OfficialBam AI</strong>
               <span>Your personal style assistant</span>
@@ -133,7 +133,7 @@ export default function OfficialBamAIChat() {
         aria-label={open ? "Close OfficialBam AI Assistant" : "Chat with OfficialBam AI Assistant"}
         aria-expanded={open}
       >
-        {open ? <X size={23} /> : <><MessageCircle size={22} /><span>STYLE HELP</span></>}
+        {open ? <X size={23} /> : <><img src="/IMG_20261227_144804_269.png" alt="" /><span>OFFICIALBAM AI</span></>}
       </button>
     </div>
   );
