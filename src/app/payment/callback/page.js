@@ -40,7 +40,7 @@ function PaymentResult() {
 
   useEffect(() => {
     let active = true;
-    runVerification(() => active);
+    Promise.resolve().then(() => { if (active) runVerification(() => active); });
     return () => { active = false; };
   }, [runVerification]);
 
