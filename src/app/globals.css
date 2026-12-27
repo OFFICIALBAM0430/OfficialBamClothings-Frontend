@@ -700,3 +700,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .auth-logo.brand-with-icon{align-items:center}
 .auth-logo.brand-with-icon .brand-wordmark{align-items:center}
 @media(max-width:700px){.brand-with-icon{gap:7px}.brand-with-icon>img{width:44px;height:44px}.brand-logo.brand-with-icon{font-size:18px}.shop-brand.brand-with-icon{font-size:17px}.info-brand.brand-with-icon{font-size:17px}}
+
+/* Approved OfficialBamClothings artwork in the AI assistant identity. */
+.obc-ai-avatar{overflow:hidden;background:#fff}
+.obc-ai-avatar img{display:block;width:100%;height:100%;object-fit:contain}
+.obc-ai-launcher:not(.is-open){gap:9px}
+.obc-ai-launcher>img{display:block;width:30px;height:30px;object-fit:contain;border-radius:50%;background:#fff;flex:0 0 auto}
+.obc-ai-launcher>span{white-space:nowrap}
