@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Menu,
@@ -51,7 +52,7 @@ export default function Home() {
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <Link href="/" className="brand-logo brand-with-icon" aria-label="OfficialBamClothings home"><img src="/IMG_20261227_144804_269.png" alt="" /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
+        <Link href="/" className="brand-logo brand-with-icon" aria-label="OfficialBamClothings home"><Image src="/IMG_20261227_144804_269.png" alt="" width={48} height={48} unoptimized /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link href="/shop">SHOP ALL</Link>
@@ -151,7 +152,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-main">
           <div className="footer-brand">
-            <Link href="/" className="brand-logo footer-logo brand-with-icon"><img src="/IMG_20261227_144804_269.png" alt="" /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
+            <Link href="/" className="brand-logo footer-logo brand-with-icon"><Image src="/IMG_20261227_144804_269.png" alt="" width={48} height={48} unoptimized /><span className="brand-wordmark">OFFICIAL<span>BAM</span><small>CLOTHINGS</small></span></Link>
             <p>Personal style. Timeless expression.</p>
           </div>
           <div className="footer-column">
