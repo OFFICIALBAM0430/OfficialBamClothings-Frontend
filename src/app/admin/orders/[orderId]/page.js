@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import Link from "next/link";
 import {useParams} from "next/navigation";
 import {ArrowLeft,PackageCheck,RefreshCw} from "lucide-react";
@@ -8,8 +8,8 @@ import {getAdminOrder,createAdminShipment,markAdminOrderProcessing,requestAdminR
 
 export default function AdminOrderDetailPage(){
  const params=useParams();const orderId=params.orderId;const [order,setOrder]=useState(null);const [loading,setLoading]=useState(true);const [saving,setSaving]=useState(false);const [processingSaving,setProcessingSaving]=useState(false);const [error,setError]=useState("");const [notice,setNotice]=useState("");const [tracking,setTracking]=useState("");const [carrier,setCarrier]=useState("");const [refundAmount,setRefundAmount]=useState("");const [refundReason,setRefundReason]=useState("");const [refundSaving,setRefundSaving]=useState(false);const [refundMfaRequired,setRefundMfaRequired]=useState(false);const [adminUser,setAdminUser]=useState(null);
- async function load(){setLoading(true);setError("");try{setOrder(await getAdminOrder(orderId));}catch(e){setError(e.response?.data?.message||e.message||"Unable to load order.");}finally{setLoading(false);}}
- useEffect(()=>{Promise.resolve().then(()=>{setAdminUser(getCurrentUser());load();});},[orderId]);
+ const load=useCallback(async(isActive=()=>true)=>{if(isActive()){setLoading(true);setError("");}try{const data=await getAdminOrder(orderId);if(isActive())setOrder(data);}catch(e){if(isActive())setError(e.response?.data?.message||e.message||"Unable to load order.");}finally{if(isActive())setLoading(false);}},[orderId]);
+ useEffect(()=>{let active=true;Promise.resolve().then(()=>{if(active){setAdminUser(getCurrentUser());load(()=>active);}});return()=>{active=false;};},[load]);
 
  async function submitRefund(e){e.preventDefault();setRefundSaving(true);setError("");setNotice("");setRefundMfaRequired(false);try{await requestAdminRefund(orderId,refundAmount,refundReason.trim());setNotice("Refund request submitted to Paystack. It is not complete until the provider confirms processing.");setRefundAmount("");setRefundReason("");await load();}catch(e){setError(e.response?.data?.message||"Refund request could not be submitted.");if(e.response?.data?.code==="ADMIN_MFA_REQUIRED")setRefundMfaRequired(true);}finally{setRefundSaving(false);}}
  async function markProcessing(){setProcessingSaving(true);setError("");setNotice("");try{await markAdminOrderProcessing(orderId);setNotice("Order marked as processing. Your team can now prepare it.");await load();}catch(e){setError(e.response?.data?.message||e.message||"Could not update order status.");}finally{setProcessingSaving(false);}}
