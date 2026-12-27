@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "OfficialBamClothings",
+  "short_name": "OfficialBam",
+  "description": "OfficialBamClothings luxury fashion store.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1f3a",
+  "icons": [
+    {
+      "src": "/IMG_20261227_144804_269.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
